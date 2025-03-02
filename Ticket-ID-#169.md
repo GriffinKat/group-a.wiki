@@ -71,3 +71,11 @@ sudo systemctl enable puppet
 sudo systemctl status puppet  
 
 ![image](https://github.com/user-attachments/assets/32e19b15-3a53-4d70-a403-e55f5670b7c1)
+
+Verify a connection with the Puppetmaster  
+  
+sudo puppet agent --server=mgmt-a --no-daemonize --verbose --onetime  
+
+
+![image](https://github.com/user-attachments/assets/0765d283-b67a-44d8-8b9b-c243532b4978)
+
