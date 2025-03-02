@@ -1,4 +1,4 @@
-Documentation of setting up the database server as a puppet agent 
+# Documentation of setting up the database server as a puppet agent 
 
 We created a Puppetmaster server to configure the other servers with the same configurations across the board. 
 I created two Puppetagents which means they receive their configurations from the Puppetmaster 
@@ -6,7 +6,10 @@ Using App 2.2 [Lab2.2_Puppet_Initial_Setup.docx](https://otagopoly-my.sharepoint
 
 Updated the servers using this command
 sudo apt update && sudo apt upgrade
+
  
+![image](https://github.com/user-attachments/assets/63bc16fc-bb86-4abf-b73e-f431c8632fa3)
+
 Put this command in the terminal 
 sudo nano /etc/hosts
 Copy this information under localhost line 
