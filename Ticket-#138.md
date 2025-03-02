@@ -1,0 +1,1 @@
+### Install and configure Puppet Master on Management Server
