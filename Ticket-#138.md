@@ -85,7 +85,32 @@
 
        ![image](https://github.com/user-attachments/assets/6bcb305f-c1d9-4bc0-925c-600a32158d5c)
 
-![image](https://github.com/user-attachments/assets/24cf0384-5ad7-4a46-8dcb-6aad4063943c)
+  * 5. Restart puppetmaster with the following command:
+
+       `sudo systemctl restart puppetserver`
+
+  * 6. Start and enable the Puppet server:
+ 
+       `sudo systemctl start puppetserver`
+
+       `sudo systemctl enable puppetserver`
+        
+       ![image](https://github.com/user-attachments/assets/67e681a3-bce9-4d52-84dc-87705b385b30)
+
+  * 7. Verify the Puppet server is running:
+
+       `sudo systemctl status puppetserver`   
+     
+       ![image](https://github.com/user-attachments/assets/c45ddd62-983d-4d97-9c0f-2a1494f2ec00)
+
+  * 8. Execute the puppet agent test command
+
+       `sudo  /opt/puppetlabs/bin/puppet agent --test`
+
+       **NOTE: We will have to make an entry into the site.pp file for this command to work. The details of which are mentioned 
+               later in the document.**
+
+       ![image](https://github.com/user-attachments/assets/e74769b4-68ff-46e9-aa56-9d01aa86a9ef)
 
 
 
