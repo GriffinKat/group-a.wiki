@@ -2,7 +2,10 @@
 
 We created a Puppetmaster server to configure the other servers with the same configurations across the board. 
 I created two Puppetagents which means they receive their configurations from the Puppetmaster 
-Using Lab 2.2 [Lab2.2_Puppet_Initial_Setup.docx](https://otagopoly-my.sharepoint.com/:w:/g/personal/cosgbf1_student_op_ac_nz/EauvI51YuRlFiKFBWNb4H24BZxy-09eASkWO3CIZs9KysQ?e=ORqRZu)
+Using Lab 2.2 [Lab2.2_Puppet_Initial_Setup.docx](https://otagopoly-my.sharepoint.com/:w:/g/personal/cosgbf1_student_op_ac_nz/EauvI51YuRlFiKFBWNb4H24BZxy-09eASkWO3CIZs9KysQ?e=ORqRZu)  
+Here is a link to a word doc of this documentation (Basically what is in this wiki page, in a word doc)  
+https://otagopoly-my.sharepoint.com/:w:/g/personal/cosgbf1_student_op_ac_nz/EeWu7npMdvZBgHXVRgDIEFgBAwvTYWBYm5Bbg915eeo3sA?e=KvKRtU
+  
 
 Updated the servers using this command  
 sudo apt update && sudo apt upgrade
