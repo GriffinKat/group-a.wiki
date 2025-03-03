@@ -1,5 +1,5 @@
 ### Setup Puppet Agent on Applications Server
-* Step 1- Use the following command to update the server to ensure proper network connectivity.
+* **Step 1- Use the following command to update the server to ensure proper network connectivity.**
 
   `sudo apt update && sudo apt upgrade`
 
@@ -13,7 +13,7 @@
 
   ![image](https://github.com/user-attachments/assets/ecf74c64-4a06-42a5-b1eb-ced421057cd6)
 
-* Step 2- Add host entries to /etc/hosts file on all the servers to map private IP's to the hostname.
+* **Step 2- Add host entries to /etc/hosts file on all the servers to map private IP's to the hostname.**
 
   Use the following command to get the private IP of the management server.
   
@@ -27,13 +27,13 @@
 
   ![image](https://github.com/user-attachments/assets/99a190dc-99da-4e0f-bc43-fe1cc13ee3d5)
 
-* Step 3- Test connectivity by pinging the management server form the application server by pinging using hostname.
+* **Step 3- Test connectivity by pinging the management server form the application server by pinging using hostname.**
 
   ![image](https://github.com/user-attachments/assets/e938b652-37a8-4214-b589-0a5ff00d1200)
 
-* Step 4- Setup the Puppet Agent
+* **Step 4- Setup the Puppet Agent.**
 
-  * 1. Add the puppet repository:
+  * **1. Add the puppet repository:**
        
       `wget https://apt.puppet.com/puppet7-release-jammy.deb`
 
@@ -47,13 +47,13 @@
      
        ![image](https://github.com/user-attachments/assets/f5b3419f-bd17-4d7d-bee0-b8275f102090)
 
-  * 2. Install the Puppet agent package:
+  * **2. Install the Puppet agent package:**
 
       `sudo apt install puppet-agent -y`
  
       ![image](https://github.com/user-attachments/assets/cfe3bea2-6bbc-4d46-83de-48a9620e5b28)
 
-  * 3. Configure the puppet agent:
+  * **3. Configure the puppet agent:**
 
       Edit the Puppet agent configuration file using the following command.
 
@@ -63,20 +63,20 @@
 
        ![image](https://github.com/user-attachments/assets/47572b06-2cd1-4169-84b9-33869fdcad98)
 
-  * 4. Start and enable the Puppet agent:
+  * **4. Start and enable the Puppet agent:**
 
       `sudo systemctl start puppet`
 
       `sudo systemctl enable puppet`
 
-  * 5. Verify the Puppet agent is running:
+  * **5. Verify the Puppet agent is running:**
 
       `sudo systemctl status puppet`
 
       ![image](https://github.com/user-attachments/assets/59a628ae-2ea9-4f9f-a264-f435c1a71554)
 
 ### Connect your agent to the puppet server
-1.  Connect your agent to the puppet server manually with the following command:
+  * **1.  Connect your agent to the puppet server manually with the following command:**
 
     `sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
      
