@@ -53,6 +53,48 @@
  
       ![image](https://github.com/user-attachments/assets/cfe3bea2-6bbc-4d46-83de-48a9620e5b28)
 
+  * 3. Configure the puppet agent:
+
+      Edit the Puppet agent configuration file using the following command.
+
+      `sudo nano /etc/puppetlabs/puppet/puppet.conf`
+
+       Add the following lines under the [main] section:
+
+       ![image](https://github.com/user-attachments/assets/47572b06-2cd1-4169-84b9-33869fdcad98)
+
+  * 4. Start and enable the Puppet agent:
+
+      `sudo systemctl start puppet`
+
+      `sudo systemctl enable puppet`
+
+  * 5. Verify the Puppet agent is running:
+
+      `sudo systemctl status puppet`
+
+      ![image](https://github.com/user-attachments/assets/59a628ae-2ea9-4f9f-a264-f435c1a71554)
+
+### Connect your agent to the puppet server
+1.  Connect your agent to the puppet server manually with the following command:
+
+    `sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
+     
+    ![image](https://github.com/user-attachments/assets/655d6fa8-cebf-4431-864e-0a87cc150db4)
+
+    **NOTE: When a Puppet agent runs for the first time, it generates a private key and a Certificate Signing Request (CSR) with its certname. The CSR is 
+            sent to the Puppet master, which acts as a Certificate Authority (CA). The master verifies and signs the certificate, establishing trust 
+            between them. Once signed, the agent can securely communicate with the master and receive configuration updates. By default, certificate 
+            signing is manual for security, though auto-signing can be enabled in trusted environments.**
+
+    Now, we will configure the management server(Puppet Master) to sign the certificates and enable communication between Master and Agent. The steps for 
+    which are documented in the Puppet Master setup documentation. 
+
+
+
+ 
+      
+
 
 
 
