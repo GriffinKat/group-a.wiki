@@ -31,34 +31,42 @@
        ![image](https://github.com/user-attachments/assets/f2b90b1b-5fb9-4aea-a159-0112c2d51c3e)
 
   * 4. Edit the init.pp file so that it contains the following:
-  
+       ```puppet
        class sudo {
+         package { 'sudo':
+         ensure => present,
+         }
 
-        package { ’sudo’:
-
-          ensure => present,
-
-        }
-
-        file { ’/etc/sudoers’:
-
-          owner => ’root’,
-
-          group => ’root’,
-
-          mode => ’0440’,
-
-          source => ’puppet:///modules/sudo/etc/sudoers’,
-
-          require => Package[’sudo’],
-
-        }
-
+         file { '/etc/sudoers':
+           owner   => 'root',
+           group   => 'root',
+           mode    => '0440',
+           source  => 'puppet:///modules/sudo/etc/sudoers',
+           require => Package['sudo'],
+         }
        }
+
 
   * 5. Use the following command to edit the init.pp file and paste the above code.
 
        `sudo nano manifests/init.pp`
+        
+       ![image](https://github.com/user-attachments/assets/82d8b519-5c48-400e-8344-b85fe2b050da)
+
+  * 6. Obtain a verified copy of your sudoers file and copy it to:
+
+       `/etc/puppetlabs/code/modules/sudo/files/etc/sudoers`
+
+       Use the command below to copy the sudoers file from /etc directory into the specified directory.
+
+       `sudo cp /etc/sudoers /etc/puppetlabs/code/modules/sudo/files/etc/sudoers`
+
+       **NOTE: First make the /etc directory in the files directory. Use command `sudo mkdir -p /etc/puppetlabs/code/modules/sudo/files/etc`**
+
+       Verify that the file has been copied by running the command: `ls /etc/puppetlabs/code/modules/sudo/files/etc/`
+
+       ![image](https://github.com/user-attachments/assets/5c0462a1-3680-4216-b31a-16fb4e02fc64)
+
 
 
 
