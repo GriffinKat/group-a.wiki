@@ -16,5 +16,3 @@ In the 'DB' section of this file add the line 'include sudo'
 ![image](https://github.com/user-attachments/assets/7eaf9842-a947-4ad5-983b-e89d594356b2)
 
 
-
-![image](https://github.com/user-attachments/assets/52969a19-5bd4-4bc0-8e09-201c7bbc7614)
