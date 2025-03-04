@@ -1,4 +1,4 @@
-# Documentation of setting up the database and backup server as a puppet agents 
+# Documentation of setting up the backup server as a puppet agent
 
 We created a Puppetmaster server to configure the other servers with the same configurations across the board. 
 I created two Puppetagents (DB-a and the Backup Server which means they receive their configurations from the Puppetmaster 
@@ -53,11 +53,7 @@ sudo nano /etc/puppetlabs/puppet/puppet.conf
   
 server = mgmt-x  
 certname =   
-[main]  
-certname = db-a.oe2.org.nz  
-server = mgmt-a  
-runinterval = 1h  
-  
+
 [main]  
 certname = backup-a.oe2.org.nz  
 server = mgmt-a  
