@@ -60,7 +60,7 @@ Add 'include sudo' to the remaining nodes in the site.pp file
 
 Then run 
 
-`sudo puppet agent --server=mgmt-a  --no-daemonize --verbose --             onetime`
+`sudo puppet agent --server=mgmt-a  --no-daemonize --verbose --onetime`
 
 To apply the configuration, the result should be  
 
