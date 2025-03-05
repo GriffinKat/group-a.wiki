@@ -28,6 +28,9 @@ I encountered an error
 
 This indicated that there was an error with the mgmt certificates 
 
+`sudo puppetserver ca list`
+  
+
 ![image](https://github.com/user-attachments/assets/31c56f92-1e99-4042-873e-ac707a9339a7)
 
 To fix this I needed to regenerate the certificates on the mgmt server 
