@@ -51,7 +51,6 @@ Which didn't work because the command is incorrect and should be
 
 `sudo puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
 
-![image](https://github.com/user-attachments/assets/c55851b1-9086-4699-8cf9-ee01d6d2b23e)
 
 Add 'include sudo' to the remaining nodes in the site.pp file 
 
@@ -63,7 +62,9 @@ Then run
 
 `sudo puppet agent --server=mgmt-a  --no-daemonize --verbose --             onetime`
 
-To apply the configuration
+To apply the configuration, the result should be  
+
+![image](https://github.com/user-attachments/assets/d4099cf4-a6ce-41a8-ab2a-b508ffb966e8)
 
 
 
