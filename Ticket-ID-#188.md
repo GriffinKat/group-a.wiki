@@ -19,7 +19,7 @@ In the 'DB' section of this file add the line 'include sudo'
 
 ## When trying to apply the module to a node with this command  
 
-`sudo puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
+`sudo puppet agent --server=mgmt-a.foo.org.nz --no-daemonize --verbose --onetime` - don't run this
 
 I encountered an error 
 
