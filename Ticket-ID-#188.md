@@ -19,14 +19,14 @@ In the 'DB' section of this file add the line 'include sudo'
 
 ## When trying to apply the module to a node with this command  
 
-`sudo puppet agent --server=mgmt-a.foo.org.nz --no-daemonize --verbose --onetime`
+`sudo puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
 
 I encountered an error 
 
 ![image](https://github.com/user-attachments/assets/fce7c2f2-82f2-4914-b5be-7c79ec305dd6)
 
 
-This indicated that there was an error with the mgmt certificates 
+I thought this indicated that there was an error with the mgmt certificates 
 
 `sudo puppetserver ca list`
   
@@ -34,6 +34,10 @@ This indicated that there was an error with the mgmt certificates
 ![image](https://github.com/user-attachments/assets/31c56f92-1e99-4042-873e-ac707a9339a7)
 
 To fix this I needed to regenerate the certificates on the mgmt server 
+
+To do this I ran the commands 
+
+``puppetserver ca clean --certname <CERTNAME_OF_YOUR_SERVER>
   
 
 
