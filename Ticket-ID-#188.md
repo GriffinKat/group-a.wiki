@@ -37,12 +37,12 @@ To fix this I needed to regenerate the certificates on the mgmt server
 
 To do this I ran the commands 
 
-`puppetserver ca clean --certname mgmt-a`
-`puppet ssl clean`
-`puppet resource service puppetserver ensure=stopped`
-`puppetserver ca generate --certname mgmt-a --ca-client`
-`puppet resource service puppetserver ensure=running`
-
+`puppetserver ca clean --certname mgmt-a`  
+`puppet ssl clean`  
+`puppet resource service puppetserver ensure=stopped`  
+`puppetserver ca generate --certname mgmt-a --ca-client`  
+`puppet resource service puppetserver ensure=running`  
+  
 Then ran the command 
 
 `sudo puppet agent --server=mgmt-a.foo.org.nz --no-daemonize --verbose --onetime` - don't run this
