@@ -64,7 +64,7 @@ Then run
 
 To apply the configuration, the result should be  
 
-![image](https://github.com/user-attachments/assets/d4099cf4-a6ce-41a8-ab2a-b508ffb966e8)
+![image](https://github.com/user-attachments/assets/11275c49-b3c8-43e8-8232-40288449b462)
 
 
 
