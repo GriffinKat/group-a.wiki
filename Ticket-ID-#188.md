@@ -53,6 +53,21 @@ Which didn't work because the command is incorrect and should be
 
 ![image](https://github.com/user-attachments/assets/c55851b1-9086-4699-8cf9-ee01d6d2b23e)
 
+Add 'include sudo' to the remaining nodes in the site.pp file 
+
+`sudo nano site.pp` to access the file
+
+![image](https://github.com/user-attachments/assets/9117b9c5-f4ea-4a89-886c-ce22244f9dcf)
+
+Then run 
+
+`sudo puppet agent --server=mgmt-a  --no-daemonize --verbose --             onetime`
+
+To apply the configuration
+
+
+
+
 
 
 
