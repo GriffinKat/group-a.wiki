@@ -67,6 +67,41 @@
 
        ![image](https://github.com/user-attachments/assets/5c0462a1-3680-4216-b31a-16fb4e02fc64)
 
+### **Troubleshooting done while applying configuration to node (Database server)**
+1. Syntax error in the site.pp file. The screenshot of the error while testing the configuration on node.
+
+   ![image](https://github.com/user-attachments/assets/c317fdf7-ed5e-4b32-bc2d-03af0747db7a)
+
+   **Troubleshooting steps-** The **include sudo** directive was written in the package block, removed it from there.
+
+     ![image](https://github.com/user-attachments/assets/5154f587-06b7-4ecd-abe0-0b9b1133b806)
+
+2. Permission denied to read the sudoers file in the module.
+
+   ![image](https://github.com/user-attachments/assets/4c5b6b42-a106-467a-8786-44f3891b7fb5)
+
+   **Troubleshooting steps-** Changed the ownership to the Puppet user and group using the following command and restarting the puppet server.
+
+   `sudo chown -R puppet:puppet /etc/puppetlabs/code/modules/sudo/files/`
+
+   `sudo systemctl restart puppetserver`
+
+   ![image](https://github.com/user-attachments/assets/c310a86d-68aa-4df8-9581-fd5224981e9f)
+
+**Screenshot of successful application of the module to the node**
+
+![image](https://github.com/user-attachments/assets/e4f46ad7-9ee6-4ae4-8fe0-ebfa54ef67ff)
+
+
+
+
+      
+
+
+   
+
+
+
 
 
 
