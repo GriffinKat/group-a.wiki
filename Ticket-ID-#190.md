@@ -90,14 +90,14 @@ Restart the puppetserver using this command
 
 I attempted to check the status of ntp but the service could not be found
 
-`sudo systemctl status ntp`
+`sudo systemctl status ntp`  
 `sudo  /opt/puppetlabs/bin/puppet agent --test`
 
 ![image](https://github.com/user-attachments/assets/139af8e2-7127-493d-9dec-eeae79bf1885)
 
-After that, this command worked 
+After that, this command worked to check the status of ntp on the server and the clients 
 
-`sudo systemctl status ntp`
+`sudo systemctl status ntp`  
 
 ![image](https://github.com/user-attachments/assets/81b8b9e7-935e-4453-8417-c0b928b265c3)
 
@@ -107,8 +107,14 @@ Then with the command
 
 ![image](https://github.com/user-attachments/assets/a1110f80-26aa-4bce-aa53-57f1c978accd)
 
-We can check the synchronization
+We can check the synchronization  
 
+![image](https://github.com/user-attachments/assets/00c0827a-881d-4b00-ae21-f75e57f54e94)
+
+![image](https://github.com/user-attachments/assets/d4a53e71-cb6e-4202-ab57-33d653289cf9)
+
+
+![image](https://github.com/user-attachments/assets/23dbf1c6-e8bf-4467-b4d6-2847683ff4fc)
 
 
 
