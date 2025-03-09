@@ -87,11 +87,11 @@ class ntp_service::service {
 
 Initially I forgot to edit the line in the file from 'mgmt-x' to 'mgmt a'
 
-Restart the puppetserver using this command 
+I attempted to check the status of ntp but the service could not be found, I needed to restart the puppetserver using this command 
 
-`sudo systemctl restart puppetserver`
+`sudo systemctl restart puppetserver`  
 
-I attempted to check the status of ntp but the service could not be found
+Then I could check the status of ntp
 
 `sudo systemctl status ntp`  
 `sudo  /opt/puppetlabs/bin/puppet agent --test`
