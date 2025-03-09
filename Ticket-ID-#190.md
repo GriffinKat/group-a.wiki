@@ -6,10 +6,10 @@ Create a Puppet module structure in the /etc/puppetlabs/code/modules directory l
 
 Using these commands
 
-`cd /etc/puppetlabs/code/modules` 
+`cd /etc/puppetlabs/code/modules`   
 This moves you into the modules directory 
 
-`sudo mkdir ntp_service`
+`sudo mkdir ntp_service`  
 This creates the ntp_service directory 
 
 Here is one I prepared earlier 
@@ -18,9 +18,9 @@ Here is one I prepared earlier
 
 Create the subdirectories 'manifests, files and templates' using these commands
 
-`sudo mkdir manifests`
-`sudo mkdir files`
-`sudo mkdir templates`
+`sudo mkdir manifests`  
+`sudo mkdir files`  
+`sudo mkdir templates`  
 
 ![image](https://github.com/user-attachments/assets/51e4f7f0-f598-48c6-8b20-b246e68ddebb)
 
@@ -43,43 +43,43 @@ sudo nano init.pp
 In the init.pp file put this code 
 
 
-
-class ntp_service {
-        include ntp_service::install, ntp_service::config, ntp_service::service
-}
-
-class ntp_service::install {
-        package { "ntp":
-                ensure => present,
-        }
-}
-
-class ntp_service::config {
-        if $hostname == "mgmt-a" {
-                $restrict = "restrict 10.25.0.0 mask 255.255.0.0 nomodify notrap"
-                $server = "server 127.127.1.0"
-                $fudge = "127.127.1.0 stratum 10"
-        } else {
-                $restrict = ""
-                $server = "server mgmt-a prefer"
-                $fudge = ""
-        }
-        file { "/etc/ntp.conf":
-                ensure => present,
-                owner   => "root",
-                group   => "root",
-                mode    => "0444",
-                content => template("ntp_service/ntp.conf.erb"),
-        }
-}
-
-class ntp_service::service {
-        service { "ntp":
-                ensure => running,
-                enable => true,
-        }
-}
-
+  
+class ntp_service {  
+        include ntp_service::install, ntp_service::config, ntp_service::service  
+}  
+  
+class ntp_service::install {  
+        package { "ntp":  
+                ensure => present,  
+        }  
+}  
+  
+class ntp_service::config {  
+        if $hostname == "mgmt-a" {  
+                $restrict = "restrict 10.25.0.0 mask 255.255.0.0 nomodify notrap"  
+                $server = "server 127.127.1.0"  
+                $fudge = "127.127.1.0 stratum 10"  
+        } else {  
+                $restrict = ""  
+                $server = "server mgmt-a prefer"  
+                $fudge = ""  
+        }  
+        file { "/etc/ntp.conf":  
+                ensure => present,  
+                owner   => "root",  
+                group   => "root",  
+                mode    => "0444",  
+                content => template("ntp_service/ntp.conf.erb"),  
+        }    
+}  
+  
+class ntp_service::service {  
+        service { "ntp":  
+                ensure => running,  
+                enable => true,  
+        }  
+}  
+  
 ![image](https://github.com/user-attachments/assets/06c19b4c-4781-40e2-a12d-e891ff5bbf05)
 
 Initially I forgot to edit the line in the file from 'mgmt-x' to 'mgmt a'
