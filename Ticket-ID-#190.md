@@ -109,8 +109,15 @@ Then with the command
 
 We can check the synchronization  
 
+When initially attempting to check the synchronization I encountered an error, the ntpstat command was not found I needed to install it.  
+  
+To do this I entered the command 
+
+`sudo apt install ntpstat`  
+
 ![image](https://github.com/user-attachments/assets/00c0827a-881d-4b00-ae21-f75e57f54e94)
 
+I needed to restart the dbus service, on this screen I hit 'Tab' to get to 'OK' and hit enter 
 ![image](https://github.com/user-attachments/assets/d4a53e71-cb6e-4202-ab57-33d653289cf9)
 
 
