@@ -85,7 +85,8 @@ class ntp_service::service {
   
 ![image](https://github.com/user-attachments/assets/06c19b4c-4781-40e2-a12d-e891ff5bbf05)
 
-Initially I forgot to edit the line in the file from 'mgmt-x' to 'mgmt a'
+Initially I forgot to edit the line in the file from 'mgmt-x' to 'mgmt a'  
+  
 
 I attempted to check the status of ntp but the service could not be found, I needed to restart the puppetserver using this command 
 
