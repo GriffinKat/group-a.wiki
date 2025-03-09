@@ -16,7 +16,10 @@ Here is one I prepared earlier
 
 ![image](https://github.com/user-attachments/assets/de486972-b89c-4214-8849-044e8e0f577c)
 
-Create the subdirectories 'manifests, files and templates' using these commands
+Change into the ntp_service directory   
+`cd ntp_service  `
+
+Then create the subdirectories 'manifests, files and templates' using these commands
 
 `sudo mkdir manifests`  
 `sudo mkdir files`  
