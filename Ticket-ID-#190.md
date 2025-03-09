@@ -120,8 +120,15 @@ To do this I entered the command
 I needed to restart the dbus service, on this screen I hit 'Tab' to get to 'OK' and hit enter 
 ![image](https://github.com/user-attachments/assets/d4a53e71-cb6e-4202-ab57-33d653289cf9)
 
+Then the command 
 
+`ntpstat`
+
+Was able to show the puppets were synchronized with the mgmt server 
+  
 ![image](https://github.com/user-attachments/assets/23dbf1c6-e8bf-4467-b4d6-2847683ff4fc)
+
+This configuration is continued in Wiki page 'Ticket #195'
 
 
 
