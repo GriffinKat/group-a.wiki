@@ -25,6 +25,10 @@ Using these commands
 
 ### Paste this code into install.pp  
   
+`cd manifests`  
+`sudo touch install.pp`  
+  
+  
 class mariadb::install {   
 package { "mariadb-server":   
 ensure => present,   
@@ -44,9 +48,12 @@ ensure => present,
 }  
 }  
   
-This class ensures that the mariadb-server package is installed  
+This class ensures that the mariadb-server package is installed 
+ 
   
 ### Paste this code into config.pp  
+
+`sudo touch config.pp`
 
 class mariadb::config  
 { file { "/etc/mysql/mariadb.conf.d/50-server.cnf":  
@@ -63,8 +70,9 @@ require => Class["mariadb::install"],
 This class ensures that the MariaDB configuration file is placed in the correct location  
   
 Paste this code into service.pp  
-  
-  
+   
+`sudo touch service.pp`  
+
 class mariadb::service {   
 service {    
 "mysql": ensure => running,   
@@ -78,7 +86,9 @@ require => Class["mariadb::config"],
 
 This class ensures that the MariaDB service is running  
   
-### Paste this code into the init.pp file
+### Paste this code into the init.pp file  
+
+`sudo touch init.pp`  
   
 class mariadb {   
 include mariadb::install,   
@@ -87,6 +97,8 @@ mariadb::service
 }  
 
 This class calls all the necessary components  
+
+Continued in ticket #204
   
 
 
