@@ -31,4 +31,11 @@
 
    ![image](https://github.com/user-attachments/assets/5da5d7c1-26da-4739-9cfa-aa8b79223e89)
 
+   **Review the logs to check for errors during configuration and installation**
+
+   `sudo cat /var/log/mysql/error.log`
+
+   ![image](https://github.com/user-attachments/assets/4fd2f784-4b3b-4338-a094-594e358eff28)
+
+
 
