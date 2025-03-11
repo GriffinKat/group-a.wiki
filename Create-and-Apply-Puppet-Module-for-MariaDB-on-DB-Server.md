@@ -6,20 +6,20 @@ Create the files and directory structure for MariaDB
 
 Using these commands   
 
-`cd /etc/puppetlabs/code/modules  `
-`sudo mkdir mariadb  `
-`cd mariadb  `
-`sudo mkdir files  `
-`cd files  `
-`sudo touch 50-server.cnf  `
-`cd ..  `
+`cd /etc/puppetlabs/code/modules  `  
+`sudo mkdir mariadb  `  
+`cd mariadb  `  
+`sudo mkdir files  `  
+`cd files  `  
+`sudo touch 50-server.cnf  `  
+`cd ..  `  
   
-`sudo mkdir manifests  `
-`sudo touch {init.pp,install.pp,config.pp,service.pp}  `
-`cd..  `
+`sudo mkdir manifests  `  
+`sudo touch {init.pp,install.pp,config.pp,service.pp}  `  
+`cd..  `  
   
-`sudo mkdir templates  `
-`cd ..  `
+`sudo mkdir templates  `  
+`cd ..  `  
   
 ## To install Mariadb and its dependencies 
 
