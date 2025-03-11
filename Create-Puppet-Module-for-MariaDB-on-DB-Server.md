@@ -1,4 +1,4 @@
-# Creating and applying a Puppet module that installs and manages MariaDB on the database server
+# Creating a Puppet module that installs and manages MariaDB on the database server
 
 Create the files and directory structure for MariaDB  
   
