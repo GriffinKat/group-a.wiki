@@ -59,6 +59,13 @@ Check if the Class is configured correctly by going to
   
 And adding nagios to the db-a node 
 
+  
+Run the puppetagent on the db-a server by running  
+
+`sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime`
+  
+
+
 ![image](https://github.com/user-attachments/assets/f6f30a71-28e5-441a-b8e7-44a37a761e66)
 
 Check the status using  
