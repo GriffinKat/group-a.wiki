@@ -72,5 +72,9 @@ Check the status using
 
 `sudo systemctl status nagios4`  
 
+On my first attempt I had nagios in the incorrect node, THUS the red  
+  
+![image](https://github.com/user-attachments/assets/4e82365f-7b01-4d4d-993e-765aaf9fe833)
 
+![image](https://github.com/user-attachments/assets/54f861d1-20e5-4335-a519-7d2489989285)
 
