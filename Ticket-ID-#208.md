@@ -1,0 +1,69 @@
+# Set Up Nagios Monitoring Using Puppet Module
+
+Create this file structure on the mgmt server   
+
+![image](https://github.com/user-attachments/assets/d7c87cb8-a6aa-42c1-b50a-c3afbf1e1dca)
+
+
+![image](https://github.com/user-attachments/assets/4af44bac-f1f8-49c1-85ab-c2aec7dd504d)
+
+Using these commands  
+  
+`sudo mkdir nagios  `  
+`cd nagios  `  
+`sudo mkdir manifests  `  
+`sudo mkdir files  `  
+`sudo mkdir templates  `  
+`cd manifests/  `  
+`sudo touch {init.pp,install.pp,config.pp,service.pp}  ` 
+  
+
+## Create a nagios group and a nagios user in /nagios/manifests/install.pp  
+   
+![image](https://github.com/user-attachments/assets/2612c2b2-95d0-4679-b127-e978adfac466)
+
+  
+class nagios::install {   
+package {   
+"nagios4": ensure => present,   
+require => User["nagios"],  
+}  
+   
+user {   
+"nagios": ensure => present,   
+comment => "Nagios user",   
+gid => "nagios",   
+shell => "/bin/false",   
+require => Group["nagios"],  
+}  
+group { "nagios": ensure => present,  
+}  
+}  
+  
+### Check each class is correct after creation so if there are errors, it is apparent where  
+  
+## Create the main nagios class in the init.pp files in manifests  
+   
+`sudo nano init.pp`   
+
+In init.pp put this code 
+  
+class nagios4 {  
+include nagios4::install  
+}  
+  
+Check if the Class is configured correctly by going to 
+
+`cd /etc/puppetlabs/code/environments/production/manifests`
+`sudo nano site.pp  `  
+  
+And adding nagios to the db-a node 
+
+![image](https://github.com/user-attachments/assets/f6f30a71-28e5-441a-b8e7-44a37a761e66)
+
+Check the status using  
+
+`sudo systemctl status nagios4`  
+
+
+
