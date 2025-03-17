@@ -60,17 +60,17 @@
 
        Add the following lines under the [main] section marker:
        
-        `[main]`
+       [main]
 
-        `certname = mgmt-a.oe2.org.nz`
+       certname = mgmt-a.oe2.org.nz
 
-        `server = mgmt-a`
+       server = mgmt-a
 
-        `runinterval = 1h`
+       runinterval = 1h
 
-        `strict_variables = true`
+       strict_variables = true
        
-        ![image](https://github.com/user-attachments/assets/79230619-c8d7-4d8a-9700-34936d536d58)
+       ![image](https://github.com/user-attachments/assets/79230619-c8d7-4d8a-9700-34936d536d58)
 
   * **4. Navigate to the directory **/etc/puppetlabs/code/environments/production/manifests/**. In this directory, create the file **site.pp**. It should 
          be empty for now.**
