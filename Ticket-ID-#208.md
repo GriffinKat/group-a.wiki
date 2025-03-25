@@ -20,8 +20,32 @@ Using these commands
 
 ## Create a nagios group and a nagios user in /nagios/manifests/install.pp  
    
-![image](https://github.com/user-attachments/assets/2612c2b2-95d0-4679-b127-e978adfac466)
+![image](https://github.com/user-attachments/assets/f3550afe-472b-4e06-8c18-9a301c7510ff)
 
+class nagios::install {
+        package { "nagios4":
+                ensure => present,
+                require => User["nagios"],
+        }
+
+        user { "nagios":
+                ensure => present,
+                comment => "Nagios user",
+                gid => "nagios",
+                shell => "/bin/false",
+                require => Group["nagios"],
+        }
+
+        group { "nagios":
+                ensure => present,
+        }
+
+        exec { 'install-puppet-nagios-plugin':
+                command => '/opt/puppetlabs/bin/puppet module install puppetlabs-nagios_core>
+                creates => '/etc/puppetlabs/code/environments/production/modules/nagios_core>
+                require => Package['nagios4']
+        }
+}
   
 class nagios::install {   
 package {   
