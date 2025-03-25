@@ -47,23 +47,7 @@ class nagios::install {
         }
 }
   
-class nagios::install {   
-package {   
-"nagios4": ensure => present,   
-require => User["nagios"],  
-}  
-   
-user {   
-"nagios": ensure => present,   
-comment => "Nagios user",   
-gid => "nagios",   
-shell => "/bin/false",   
-require => Group["nagios"],  
-}  
-group { "nagios": ensure => present,  
-}  
-}  
-  
+
 ### Check each class is correct after creation so if there are errors, it is apparent where  
   
 ## Create the main nagios class in the init.pp files in manifests  
