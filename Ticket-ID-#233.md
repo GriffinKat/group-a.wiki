@@ -1,7 +1,7 @@
 # Troubleshooting Nagios Checks
 ## Lab 7.1
 
-The Mariadb check is currently failing  in Nagios  
+The Mariadb check is currently failing in Nagios  
    
 ![image](https://github.com/user-attachments/assets/fbbcbc97-791c-4c93-9fed-e2df2a8a9011)
 
