@@ -14,7 +14,7 @@ When troubleshooting, start with the simplest thing. In this instance going to t
 Find the hostgroup to which the check applies  
 
 ![image](https://github.com/user-attachments/assets/42ca1f59-810e-4ad8-b1b9-6b74a7967a58)
-![image](https://github.com/user-attachments/assets/e1f6ebd4-801c-4184-952a-01b7d7d1cb08)
+
 ![image](https://github.com/user-attachments/assets/f8bf58d3-edd3-46d0-b235-1f5deae129eb)
 ![image](https://github.com/user-attachments/assets/bcb3bda4-3b2b-4f19-8385-aeaaa1cdf214)
   
