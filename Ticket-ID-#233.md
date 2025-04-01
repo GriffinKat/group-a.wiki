@@ -12,9 +12,11 @@ When troubleshooting, start with the simplest thing. In this instance going to t
   
 ### 2.  
 Find the hostgroup to which the check applies  
-![image](https://github.com/user-attachments/assets/8cfda0eb-8e5b-4554-8225-e5adfbc32769)
+![image](https://github.com/user-attachments/assets/8cfda0eb-8e5b-4554-8225-e5adfbc32769)  
+![image](https://github.com/user-attachments/assets/42ca1f59-810e-4ad8-b1b9-6b74a7967a58)
+
   
-Look at the check command in  
+Update the check command in  
 `/etc/nagios4/conf.d/ppt services.cfg`  
 
 
