@@ -7,25 +7,24 @@ The Mariadb check is currently failing in Nagios
 
 To remedy this there are some changes that need to happen in The Puppetmodule  
 
-`/etc/puppetlabs/code/modules/nagios/manifests` 
+`/etc/puppetlabs/code/modules/nagios/manifests`   
 `sudo nano config.pp `  
 
 ![image](https://github.com/user-attachments/assets/5c900bbb-fc47-4437-9354-55aea0433581)
   
 sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime  
   
-Restart the Nagios service  
+### Restart the Nagios service  
   
 `sudo systemctl restart nagios4`  
 
-After completing the lab a new error has emerged concerning the password  
+### After completing the lab a new error has emerged concerning the password  
   
 ![image](https://github.com/user-attachments/assets/602a90b1-b7bb-4845-8cfb-04ed289a5a26)  
   
-To fix this, issue these commands on the mgmt server  
-When you make any changes to your puppet config file you have to write to these files  
+To fix this, restart the service  
   
-sudo /opt/puppetlabs/bin/puppet agent --test  
+`sudo /opt/puppetlabs/bin/puppet agent --test   `     
 
   
   
