@@ -5,7 +5,18 @@ The Mariadb check is currently failing in Nagios
    
 ![image](https://github.com/user-attachments/assets/fbbcbc97-791c-4c93-9fed-e2df2a8a9011)
 
-To remedy this there are some changes that need to happen in The Puppetmodule  
+To remedy this there are some troubleshooting steps we can take to figure out why 
+  
+### 1.  
+When troubleshooting, start with the simplest thing. In this instance going to the databse server and checking that it's running is the best option to start with  
+  
+### 2.  
+Find the hostgroup to which the check applies  
+![image](https://github.com/user-attachments/assets/8cfda0eb-8e5b-4554-8225-e5adfbc32769)
+  
+Look at the check command in  
+`/etc/nagios4/conf.d/ppt services.cfg`  
+
 
 `/etc/puppetlabs/code/modules/nagios/manifests`   
 `sudo nano config.pp `  
