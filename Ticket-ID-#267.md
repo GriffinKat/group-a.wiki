@@ -11,3 +11,15 @@
 
 Go to http://13.75.177.126:9090/targets?search=
 ![{88A14E75-FB4E-46DD-9723-A0FE572C9F06}](https://github.com/user-attachments/assets/9523efb5-5603-41d8-bbc3-71ec8da40060)
+
+Type in this command 
+
+wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz
+
+![{C7C18283-39FE-4170-92F1-946B663F7FC9}](https://github.com/user-attachments/assets/446945df-2c25-4cec-9d50-47763456aaa8)
+
+Extract the downloaded tar file
+![{377551E7-DE26-4C98-ADCE-6A465A2C2103}](https://github.com/user-attachments/assets/e026f037-a0b5-46c2-899c-60f793fc16db)
+
+
+
