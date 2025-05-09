@@ -61,14 +61,110 @@ Create two new files, rule1.yml and rule2.yml
 ![image](https://github.com/user-attachments/assets/83afe841-5293-472c-99c2-09d22c9e9867)  
   
 Add Rule Group One to Rule1.yml  
-![image](https://github.com/user-attachments/assets/08e2cd2f-5a64-4bf3-b62e-ef2704e21e18)  
 
+![image](https://github.com/user-attachments/assets/957ed73d-53a5-4155-9d69-7477c74e228d)
+  
 Add Rule Group 2 to Rule2.yml  
+I got stuck here because I didn't indent the 'alert' line twice  
+  
+![image](https://github.com/user-attachments/assets/8ef7c6cf-09e8-4cf6-9a66-fe3d286f9eb1)
 
-![image](https://github.com/user-attachments/assets/b9976c5e-1ea4-4527-9e74-5081daf9e354)
+To check the rules are running correctly run the command below, you need to direct the command to the prometheus folder and then promtool  
+  
+`sudo ./prometheus/promtool check rules rule1.yml`  
+
+![image](https://github.com/user-attachments/assets/45099639-cb30-4e83-8780-3d59fd576619)  
+
+`sudo ./prometheus/promtool check rules rule2.yml`  
+  
+![image](https://github.com/user-attachments/assets/20e7638f-035a-48d4-b1c2-e844ba8df844)
+  
+  
+## Setting up Grafana
+Grafana is a dashboard view that helps us to visualize metrics data  
+
+
+### Step 1: Install Grafana  
+  
+First, install required dependencies and Grafana.  
+  
+## # Install dependencies  
+  
+`sudo apt-get install -y apt-transport-https software-properties-common`  
+  
+## # Add Grafana GPG key  
+  
+`sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -`  
+  
+## # Add Grafana APT repository  
+  
+`sudo echo "deb https://packages.grafana.com/oss/deb stable main" \`  
+`| sudo tee -a /etc/apt/sources.list.d/grafana.list`  
+  
+## # Update package list  
+  
+`sudo apt-get update`  
+  
+## # Install Grafana  
+  
+`sudo apt-get install grafana`  
+`sudo systemctl start grafana-server`  
+
+### Step 2: Start and Enable Grafana  
+  
+Enable and start the Grafana server to run it immediately and on boot.  
+  
+`sudo systemctl enable --now grafana-server`  
+`sudo systemctl start grafana-server`  
+  
+![image](https://github.com/user-attachments/assets/9b3357b0-d937-4a5e-bc19-0e8398f1787f)
+  
+`sudo systemctl status grafana-server`  
+`:sudo ufw allow 3000/tcp`  
 
   
-sudo ./promtool check rules rule1.yml
+![image](https://github.com/user-attachments/assets/1348f402-d71e-450e-b579-163941238ab3)  
+  
+Grafana will now be accessible at 
 
-![image](https://github.com/user-attachments/assets/45099639-cb30-4e83-8780-3d59fd576619)
+`http://13.75.177.126:3000/?orgId=1&from=now-6h&to=now&timezone=browser`  
+  
+### Step 3: Configure Grafana with Prometheus  
+### Add Prometheus Data Source  
+
+After logging into grafana with the default password select 'Add your first data source'  
+![image](https://github.com/user-attachments/assets/920a0d2d-3c86-48a5-86a8-02eab7f07bef)  
+  
+Then select 'Prometheus'
+![image](https://github.com/user-attachments/assets/c0b098fa-6a4c-4683-ab3a-e225ae7836d3)
+
+Set the server IP to be the backup server IP  
+  
+`http://13.75.177.126:9090  `  
+  
+![image](https://github.com/user-attachments/assets/2e83a1b3-e92e-4664-b64e-547644747ad0)
+
+Click 'Save and Test' at the bottom of the page  
+![image](https://github.com/user-attachments/assets/3ea5551f-7125-4f5b-a28a-3b4d652bf354)  
+  
+![image](https://github.com/user-attachments/assets/d230e27c-6e7f-4588-800c-6768e9ded6ee)  
+  
+Go to the home page and select the + to the right of the screen, then click Import Dashboard  
+  
+![image](https://github.com/user-attachments/assets/32ac5aad-ae62-4aa4-860d-57c0f9754cd2)
+  
+Enter the dahsboard ID  
+![image](https://github.com/user-attachments/assets/2b7e83f4-14a3-4f5b-8d85-a50f25f205b3)
+  
+
+Select Prometheus as the data source  
+![image](https://github.com/user-attachments/assets/b854289d-5e3c-4c9f-bf8b-56874ea76a5d)
+  
+Then click import  
+  
+Check that Node_exporter is up at 
+  
+http://13.75.177.126:9090/targets?search=  
+  
+![image](https://github.com/user-attachments/assets/98ac0361-1b71-402a-a851-87c3931328be)
 
