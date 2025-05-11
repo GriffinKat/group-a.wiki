@@ -73,13 +73,14 @@ Reload systemd, start Prometheus, and check its status
 `sudo systemctl start prometheus`  
 `sudo systemctl status prometheus`  
     
-![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
+![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832) 
+
   
 Use this command to check the status of Prometheus  
   
 `sudo service prometheus status`  
    
-![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832)  
+ ![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
   
 
 
