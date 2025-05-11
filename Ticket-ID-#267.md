@@ -33,8 +33,55 @@ From your Prometheus directory, copy Prometheus files to
   
 `/usr/local/bin/prometheus`  
   
-![image](https://github.com/user-attachments/assets/50e21d45-aa6a-4d83-8e55-df3075aff406)
-![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832)
+![image](https://github.com/user-attachments/assets/50e21d45-aa6a-4d83-8e55-df3075aff406)  
+  
+Create a service file at   
+  
+`/etc/systemd/system/prometheus.service`  
+  
+![image](https://github.com/user-attachments/assets/502c2ada-0030-4e2f-a004-b81a8ac641fd)  
+   
+[Unit]  
+Description=Prometheus  
+After=network.target  
+[Service]  
+User=prometheus  
+Group=prometheus  
+ExecStart=/usr/local/bin/prometheus/prometheus \  
+--config.file=/usr/local/bin/prometheus/prometheus.yml \  
+--storage.tsdb.path=/var/lib/prometheus/data \  
+--web.console.templates=/usr/local/bin/prometheus/consoles  
+RestartSec=5s  
+[Install]  
+WantedBy=multi-user.target  
+  
+
+Prometheus needs a writable directory for its data. By default, it uses ./data/ (relative to where you run it).
+Create the directory in  
+  
+`/var/lib/prometheus`  
+sudo mkdir -p /var/lib/prometheus/data
+
+   
+Make sure you set appropriate ownership  
+
+`sudo chown -R prometheus:prometheus /var/lib/prometheus`  
+  
+Reload systemd, start Prometheus, and check its status  
+  
+`sudo systemctl daemon-reload`  
+`sudo systemctl start prometheus`  
+`sudo systemctl status prometheus`  
+  
+Use this command to check the status of Prometheus  
+  
+`sudo service prometheus status`  
+  
+![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
+  
+![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832)  
+  
+
 
 Go to http://13.75.177.126:9090/targets?search=
 ![{88A14E75-FB4E-46DD-9723-A0FE572C9F06}](https://github.com/user-attachments/assets/9523efb5-5603-41d8-bbc3-71ec8da40060)
