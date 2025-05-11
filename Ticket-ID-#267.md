@@ -1,5 +1,6 @@
 ## Lab 9.1: Setting Up Metric-Based, Event Monitoring System
 ## Prometheus and Grafana
+We want to set up Prometheus and Grafana on our system so that we can view detailed metrics on a GUI  
 
 ### Download and Run Prometheus  
 Run this command to download the tar file (It should be a single line)  
