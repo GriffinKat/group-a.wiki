@@ -67,16 +67,16 @@ Make sure you set appropriate ownership
 
 `sudo chown -R prometheus:prometheus /var/lib/prometheus`  
   
-Reload systemd, start Prometheus, and check its status  
+Reload systemd, start Prometheus 
   
 `sudo systemctl daemon-reload`  
 `sudo systemctl start prometheus`  
 `sudo systemctl status prometheus`  
     
-![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832) 
+![image](https://github.com/user-attachments/assets/25e03bbb-3b86-486e-b075-ae59def9bb7c)
 
   
-Use this command to check the status of Prometheus  
+Use this command to then check the status of Prometheus  
   
 `sudo service prometheus status`  
    
