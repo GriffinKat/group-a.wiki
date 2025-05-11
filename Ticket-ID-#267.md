@@ -47,6 +47,7 @@ Create a service file at
 [Unit]  
 Description=Prometheus  
 After=network.target  
+  
 [Service]  
 User=prometheus  
 Group=prometheus  
@@ -55,11 +56,14 @@ ExecStart=/usr/local/bin/prometheus/prometheus \
 --storage.tsdb.path=/var/lib/prometheus/data \  
 --web.console.templates=/usr/local/bin/prometheus/consoles  
 RestartSec=5s  
+  
 [Install]  
 WantedBy=multi-user.target  
   
 
-Prometheus needs a writable directory for its data. By default, it uses ./data/ (relative to where you run it).
+Creating a writable directory for Prometheus data  
+  
+By default, it uses ./data/ (relative to where you run it).  
 Create the directory in  
   
 `/var/lib/prometheus`  
