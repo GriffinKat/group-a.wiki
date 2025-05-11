@@ -17,10 +17,23 @@ Once in the prometheus directory we can review the configuration file, prometheu
 ![image](https://github.com/user-attachments/assets/87aa604f-ebb5-481f-8de6-cc96aa2fff95)  
 ![image](https://github.com/user-attachments/assets/ca33728e-a3c3-474a-aa6f-7e7cfb709962)    
     
-
+Close the configuration file and start Prometheus with the following command  
+  
+`sudo ./prometheus --config.file=prometheus.yml`  
+  
 ![image](https://github.com/user-attachments/assets/a56da874-8546-4d91-a82e-3d39d081823a)  
   
-![{28399BE8-EBA9-40A5-BA1D-C6BDC3F8C769}](https://github.com/user-attachments/assets/1aeb57a0-5337-468d-8384-1468f444f63c)
+You can access the Prometheus UI by going to this URL  
+http://13.75.177.126:9090  
+  
+![image](https://github.com/user-attachments/assets/02effb86-8241-4547-b600-d3aa5004d1f2)  
+  
+To manage Prometheus as a service, create a systemd unit file  
+From your Prometheus directory, copy Prometheus files to  
+  
+`/usr/local/bin/prometheus`  
+  
+![image](https://github.com/user-attachments/assets/50e21d45-aa6a-4d83-8e55-df3075aff406)
 ![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832)
 
 Go to http://13.75.177.126:9090/targets?search=
