@@ -14,8 +14,9 @@ Run this command to download the tar file (It should be a single line)
 Unpack the tar file and move into the extracted directory:  
   
   
-tar -xvf prometheus-2.53.4.linux-amd64.tar.gz  
-cd prometheus-2.53.4.linux-amd64  
+`tar -xvf prometheus-2.53.4.linux-amd64.tar.gz  `  
+  
+`cd prometheus-2.53.4.linux-amd64  `
   
 Once in the prometheus directory we can review the configuration file, prometheus.yml  
   
