@@ -1,11 +1,21 @@
 ## Lab 9.1: Setting Up Metric-Based, Event Monitoring System
 ## Prometheus and Grafana
 
+### Download and Run Prometheus  
+Run this command to download the tar file (It should be a single line)  
+  
+`wget https://github.com/prometheus/prometheus/releases/download/v2.53.4/prometheus-2.53.4.linux-amd64.tar.gz`  
+  
+![image](https://github.com/user-attachments/assets/c450255e-c6f6-4d39-8b2e-1949daa9d504)  
+  
+Unpack the tar file and move into the extracted directory:  
+  
+tar -xvf prometheus-2.53.4.linux-amd64.tar.gz
+cd prometheus-2.53.4.linux-amd64
 
 
-![image](https://github.com/user-attachments/assets/c450255e-c6f6-4d39-8b2e-1949daa9d504)
-
-![{2E972212-9701-406D-9E3C-8653A3A88FF2}](https://github.com/user-attachments/assets/dd739b6e-527e-4d33-b402-25df38c67738)
+![image](https://github.com/user-attachments/assets/a56da874-8546-4d91-a82e-3d39d081823a)  
+  
 ![{28399BE8-EBA9-40A5-BA1D-C6BDC3F8C769}](https://github.com/user-attachments/assets/1aeb57a0-5337-468d-8384-1468f444f63c)
 ![{84404A0B-631F-44C2-8A64-690D298445A7}](https://github.com/user-attachments/assets/cff5dd08-fe20-4fe5-9f7b-fd5cfa787832)
 
@@ -44,7 +54,7 @@ After a restart it can be tested using the command
   
 You can then go to  
   
-`http://13.75.177.126:9090/targets?search=`  
+http://13.75.177.126:9090/targets?search=
 
 If you look under `Status ` then `Targets `you should see both systems running  
 
