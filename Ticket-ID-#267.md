@@ -286,5 +286,11 @@ Check that Node_exporter is up at
   
 http://13.75.177.126:9090/targets?search=  
   
-![image](https://github.com/user-attachments/assets/98ac0361-1b71-402a-a851-87c3931328be)
+![image](https://github.com/user-attachments/assets/98ac0361-1b71-402a-a851-87c3931328be)  
+  
+You should now see information on the Grafana dashboard  
+  
+![{692F433E-3004-433F-A0AE-2B56DE54DA8F}](https://github.com/user-attachments/assets/124988bb-be1d-4696-babd-e00544ae6e67)
+  
+I had some issues getting information to show up on the dashboard I had put the rules files outside the Prometheus folder  
 
