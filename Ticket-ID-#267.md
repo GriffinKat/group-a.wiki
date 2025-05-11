@@ -6,7 +6,6 @@ Run this command to download the tar file (It should be a single line)
   
 `wget https://github.com/prometheus/prometheus/releases/download/v2.53.4/prometheus-2.53.4.linux-amd64.tar.gz`  
   
-![image](https://github.com/user-attachments/assets/c450255e-c6f6-4d39-8b2e-1949daa9d504)  
   
 Unpack the tar file and move into the extracted directory:  
   
