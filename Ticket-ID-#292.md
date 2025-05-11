@@ -1,4 +1,11 @@
-# Disaster Recovery Plan  
+# Disaster Recovery Plan 
+  
+  
+### What is on each server   
+### What have we decided to backup  
+  
+  
+   
   
 ## Types  
 Incremental   
