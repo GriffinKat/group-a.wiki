@@ -27,6 +27,9 @@ You can access the Prometheus UI by going to this URL
 http://13.75.177.126:9090  
   
 ![image](https://github.com/user-attachments/assets/02effb86-8241-4547-b600-d3aa5004d1f2)  
+   
+  
+### Create a Systemd Service for Prometheus  
   
 To manage Prometheus as a service, create a systemd unit file  
 From your Prometheus directory, copy Prometheus files to  
