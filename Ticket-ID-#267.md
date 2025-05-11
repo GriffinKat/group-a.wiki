@@ -82,7 +82,7 @@ Use this command to then check the status of Prometheus
    
  ![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
   
-
+### View Prometheus Web Interface
 
 To access the Prometheus dashboard, go to  
   
@@ -94,10 +94,9 @@ In the above image we can see the target but in order to see data about the targ
    
 `promhttp_metric_handler_requests_total`  
 
-in the text box then select 'Execute' to see a summary of collected data for the selected metric 
-
-Since our instance monitors one target, we should see it listed as shown.  
-This confirms that Prometheus is successfully monitoring the target, but it does not yet tell us about the target’s reported data. To see this:  
+in the text box then select 'Execute' to see a summary of collected data for the selected metric   
+   
+![image](https://github.com/user-attachments/assets/6eeca6de-ec44-4754-a0ab-4ef6728ec273)   
   
   
 Selecting the Graph tab will plot how this metric has changed over time  
