@@ -1,14 +1,17 @@
-## Lab 9.1: Setting Up Metric-Based, Event Monitoring System
-## Prometheus and Grafana
+# Lab 9.1: Setting Up Metric-Based, Event Monitoring Systems, Prometheus and Grafana  
+  
 We want to set up Prometheus and Grafana on our system so that we can view detailed metrics on a GUI  
-
-### Download and Run Prometheus  
+  
+  
+## Step 1: Configure Prometheus  
+  
+### 1. Download and Run Prometheus  
 Run this command to download the tar file (It should be a single line)  
   
 `wget https://github.com/prometheus/prometheus/releases/download/v2.53.4/prometheus-2.53.4.linux-amd64.tar.gz`  
   
   
-Unpack the tar file and move into the extracted directory:  
+2. Unpack the tar file and move into the extracted directory:  
   
 tar -xvf prometheus-2.53.4.linux-amd64.tar.gz  
 cd prometheus-2.53.4.linux-amd64  
@@ -29,7 +32,7 @@ http://13.75.177.126:9090
 ![image](https://github.com/user-attachments/assets/02effb86-8241-4547-b600-d3aa5004d1f2)  
    
   
-### Create a Systemd Service for Prometheus  
+### 3. Create a Systemd Service for Prometheus  
   
 To manage Prometheus as a service, create a systemd unit file  
 From your Prometheus directory, copy Prometheus files to  
@@ -61,7 +64,7 @@ RestartSec=5s
 WantedBy=multi-user.target  
   
 
-Creating a writable directory for Prometheus data  
+4. Creating a writable directory for Prometheus data  
   
 By default, it uses ./data/ (relative to where you run it).  
 Create the directory in  
@@ -89,7 +92,7 @@ Use this command to then check the status of Prometheus
    
  ![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
   
-### View Prometheus Web Interface
+### 5. View Prometheus Web Interface
 
 To access the Prometheus dashboard, go to  
   
@@ -110,16 +113,21 @@ Selecting the Graph tab will plot how this metric has changed over time
   
   
 ![image](https://github.com/user-attachments/assets/c55c48e8-64fc-493c-88bf-49987b6448eb)
+    
   
-
+  
+  
+## Step 2: Configure Node_Exporter  
+  
 For Prometheus to get data from a target the target needs a service that provides data on request, you can find this in the /metrics URL. To create the service that supplies the data we'll use Node Exporter.  
-We can download Node Exporter using this command all on one line  
+
+1. We can download Node Exporter using this command all on one line  
 
 wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz  
 
 ![image](https://github.com/user-attachments/assets/e7fd65aa-aba1-4fb5-80c8-01061117d7f6)
 
-Extract the downloaded tar file
+2. Extract the downloaded tar file
 ![{377551E7-DE26-4C98-ADCE-6A465A2C2103}](https://github.com/user-attachments/assets/e026f037-a0b5-46c2-899c-60f793fc16db)
 
 Node_exporter needs a service file to manage the exporter service, it is very similar to the prometheus one and is located in   
@@ -130,7 +138,7 @@ Node_exporter needs a service file to manage the exporter service, it is very si
 
 
   
-After the service file has been created the system need to reload and restart. Enter the following commands  
+3. After the service file has been created the system need to reload and restart. Enter the following commands  
   
 `sudo systemctl daemon-reload`  
 `sudo systemctl start node_exporter`  
@@ -143,7 +151,7 @@ After a restart it can be tested using the command
 ![image](https://github.com/user-attachments/assets/ac3d2d8e-33d0-4236-9157-89a32018e14b)
 
   
-You can then go to  
+4. You can then go to  
   
 http://13.75.177.126:9090/targets?search=
 
@@ -152,7 +160,7 @@ If you look under `Status ` then `Targets `you should see both systems running
 ![image](https://github.com/user-attachments/assets/5cd19ffc-b481-40f4-8d16-c6f6832b9b42)
 
   
-## Adding the Rule Groups to Your Prometheus Configuration  
+## 5. Adding the Rule Groups to Your Prometheus Configuration  
 
 In the directory with the prometheus.yml file 
   
@@ -180,38 +188,40 @@ To check the rules are running correctly run the command below, you need to dire
   
 ![image](https://github.com/user-attachments/assets/20e7638f-035a-48d4-b1c2-e844ba8df844)
   
+## Step 3: Setting up Grafana  
   
-## Setting up Grafana
 Grafana is a dashboard view that helps us to visualize metrics data  
 
 
-### Step 1: Install Grafana  
+1: Install Grafana  
   
 First, install required dependencies and Grafana.  
   
-## # Install dependencies  
   
 `sudo apt-get install -y apt-transport-https software-properties-common`  
   
-## # Add Grafana GPG key  
+Add Grafana GPG key  
   
 `sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -`  
   
-## # Add Grafana APT repository  
+  
+  
+2. Add Grafana APT repository  
   
 `sudo echo "deb https://packages.grafana.com/oss/deb stable main" \`  
 `| sudo tee -a /etc/apt/sources.list.d/grafana.list`  
+   
   
-## # Update package list  
+3. Update package list  
   
 `sudo apt-get update`  
   
-## # Install Grafana  
+4. Install Grafana  
   
 `sudo apt-get install grafana`  
 `sudo systemctl start grafana-server`  
 
-### Step 2: Start and Enable Grafana  
+### Start and Enable Grafana  
   
 Enable and start the Grafana server to run it immediately and on boot.  
   
@@ -228,10 +238,10 @@ Enable and start the Grafana server to run it immediately and on boot.
   
 Grafana will now be accessible at 
 
-`http://13.75.177.126:3000/?orgId=1&from=now-6h&to=now&timezone=browser`  
+`http://13.75.177.126:3000/?orgId=1&from=now-6h&to=now&timezone=browser` 
+   
   
-### Step 3: Configure Grafana with Prometheus  
-### Add Prometheus Data Source  
+### Configure Grafana with Prometheus and add Prometheus Data Source  
 
 After logging into grafana with the default password select 'Add your first data source'  
 ![image](https://github.com/user-attachments/assets/920a0d2d-3c86-48a5-86a8-02eab7f07bef)  
