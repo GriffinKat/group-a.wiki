@@ -11,7 +11,7 @@ Run this command to download the tar file (It should be a single line)
 `wget https://github.com/prometheus/prometheus/releases/download/v2.53.4/prometheus-2.53.4.linux-amd64.tar.gz`  
   
   
-2. Unpack the tar file and move into the extracted directory:  
+Unpack the tar file and move into the extracted directory:  
   
 tar -xvf prometheus-2.53.4.linux-amd64.tar.gz  
 cd prometheus-2.53.4.linux-amd64  
@@ -32,7 +32,7 @@ http://13.75.177.126:9090
 ![image](https://github.com/user-attachments/assets/02effb86-8241-4547-b600-d3aa5004d1f2)  
    
   
-3. Create a Systemd Service for Prometheus  
+Create a Systemd Service for Prometheus  
   
 To manage Prometheus as a service, create a systemd unit file  
 From your Prometheus directory, copy Prometheus files to  
@@ -64,7 +64,7 @@ RestartSec=5s
 WantedBy=multi-user.target  
   
   
-4. Creating a writable directory for Prometheus data  
+### Creating a writable directory for Prometheus data  
   
 By default, it uses ./data/ (relative to where you run it).  
 Create the directory in  
