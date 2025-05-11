@@ -13,11 +13,15 @@ Run this command to download the tar file (It should be a single line)
   
 Unpack the tar file and move into the extracted directory:  
   
+  
 tar -xvf prometheus-2.53.4.linux-amd64.tar.gz  
 cd prometheus-2.53.4.linux-amd64  
   
-Once in the prometheus directory we can review the configuration file, prometheus.yml
+Once in the prometheus directory we can review the configuration file, prometheus.yml  
+  
+  
 ![image](https://github.com/user-attachments/assets/87aa604f-ebb5-481f-8de6-cc96aa2fff95)  
+  
 ![image](https://github.com/user-attachments/assets/ca33728e-a3c3-474a-aa6f-7e7cfb709962)    
     
 Close the configuration file and start Prometheus with the following command  
@@ -32,9 +36,12 @@ http://13.75.177.126:9090
 ![image](https://github.com/user-attachments/assets/02effb86-8241-4547-b600-d3aa5004d1f2)  
    
   
-Create a Systemd Service for Prometheus  
+### 2. Create a Systemd Service for Prometheus  
   
 To manage Prometheus as a service, create a systemd unit file  
+  
+  
+  
 From your Prometheus directory, copy Prometheus files to  
   
 `/usr/local/bin/prometheus`  
@@ -92,7 +99,7 @@ Use this command to then check the status of Prometheus
    
  ![image](https://github.com/user-attachments/assets/cec7e13f-d582-4b6e-9fc8-e099103c6501)
   
-### 5. View Prometheus Web Interface
+### 3. View Prometheus Web Interface
 
 To access the Prometheus dashboard, go to  
   
@@ -127,7 +134,8 @@ wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_e
 
 ![image](https://github.com/user-attachments/assets/e7fd65aa-aba1-4fb5-80c8-01061117d7f6)
 
-2. Extract the downloaded tar file
+2. Extract the downloaded tar file  
+  
 ![{377551E7-DE26-4C98-ADCE-6A465A2C2103}](https://github.com/user-attachments/assets/e026f037-a0b5-46c2-899c-60f793fc16db)
 
 Node_exporter needs a service file to manage the exporter service, it is very similar to the prometheus one and is located in   
