@@ -90,17 +90,18 @@ http://13.75.177.126:9090/targets?search=
   
 ![{88A14E75-FB4E-46DD-9723-A0FE572C9F06}](https://github.com/user-attachments/assets/9523efb5-5603-41d8-bbc3-71ec8da40060)  
   
+In the above image we can see the target but in order to see data about the target we need to go to 'Graph' from the navbar then we can select either 'Table' and enter something like  
+   
+`promhttp_metric_handler_requests_total`  
+
+in the text box then select 'Execute' to see a summary of collected data for the selected metric 
+
 Since our instance monitors one target, we should see it listed as shown.  
 This confirms that Prometheus is successfully monitoring the target, but it does not yet tell us about the target’s reported data. To see this:  
   
-• Start by selecting Graph from the top menu  
-• This view provides two tabs: Graph and Table  
-• Initially, we are on the Table tab. The target supplies many different metrics  
-• Enter a metric name in the text box, for example, promhttp_metric_handler_requests_total, and click Execute  
-• This shows a summary of collected data for the selected metric  
-![image](https://github.com/user-attachments/assets/a754b361-15c0-4a9c-b245-5c11d48ce59d)
   
-• Selecting the Graph tab will plot how this metric has changed over time  
+Selecting the Graph tab will plot how this metric has changed over time  
+  
   
 ![image](https://github.com/user-attachments/assets/c55c48e8-64fc-493c-88bf-49987b6448eb)
   
