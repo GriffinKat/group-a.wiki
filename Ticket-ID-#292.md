@@ -1,27 +1,27 @@
-Backup and recovery plan 
+# Backup and recovery plan 
 
-1.  Catalog of critical data on each server   
+## Catalog of critical data on each server   
   
 
-Management Server Critical Data  
+### Management Server Critical Data  
     
 ![image](https://github.com/user-attachments/assets/6280f9db-494f-4b2d-a5e6-fe8aabe9259c)
   
-Application Server Critical Data  
+### Application Server Critical Data  
   
 ![image](https://github.com/user-attachments/assets/4fd5ad0b-21c1-46b6-9e8c-ad1ceee564fb)  
   
-Database Server Critical Data  
+### Database Server Critical Data  
   
 ![image](https://github.com/user-attachments/assets/efc63fe4-cb07-4164-94e6-2e17a1ee747b)  
   
-Backup Server Critical Data  
+### Backup Server Critical Data  
   
 ![image](https://github.com/user-attachments/assets/b78af332-7605-4e6b-bb56-961d3d2dfe15)  
   
   
   
-We will use MySQL dump to backup the database for Mariadb and ownCloud  
+
   
 Backup and Recovery Plan - Documentation Structure Outline  
   
@@ -29,21 +29,17 @@ Backup and Recovery Plan - Documentation Structure Outline
   
 The Purpose of our backup and recovery plan is to have very clear instructions on what to do when our server is wiped so we can quickly restore all of the configuration files, databases and system level files  
   
-  
-Overview of critical infrastructure and services  
-  
-Puppetmaster  this is on the mgmt server  
-Puppetagent  this is on the bckup, db and app server 
+We will use MySQL dump to backup the database for Mariadb and ownCloud and Rsync to backup our files to a remote server   
 
   
 2. Backup Strategy  
   
-Backup methods (rsync, SSH, cron, Puppet)  
-  
+Backup methods  
+   
 Rsync can be used to backup all of our servers and applications  
-
-
-  
+SSH can be used to transfer files  
+Cron can be used to automatically create backups  
+Puppet  
 
   
 https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories  
@@ -64,12 +60,24 @@ backup-x (Backup Node)
 Cron job examples per server  
   
   
-5. Data Retention Policy  
-  
-How long different backup types are kept  
-Justification (e.g., space, importance)  
+
   
 How to backup each server to remote VM  
+Our team has been allocated a backup storage server with the IP Address 20.40.64.18  
+  
+We can use Rsync to backup directories from our VMs,   
+  
+  
+This command pushes a local directory to a remote system  
+  
+`rsync -a ~/dir1 username@remote_host:destination_directory`  
+  
+  
+This command does the opposite and pulls a directory from a remote system onto our server  
+  
+`rsync -a username@remote_host:/home/username/dir1 place_to_sync_on_local_machine`  
+  
+Like cp and similar tools, the source is always the first argument, and the destination is always the second 
 
   
 Management  
@@ -348,25 +356,9 @@ System Config
 
   
 rsync -a username@remote_host:/home/username/dir1 place_to_sync_on_local_machine
-  
-How to restore databases  
-How to restore system-level files  
 
-Our team has been allocated a backup storage server with the IP Address 20.40.64.18  
-  
-We can use Rsync to backup directories from our VMs,   
-  
-  
-This command pushes a local directory to a remote system  
-  
-`rsync -a ~/dir1 username@remote_host:destination_directory`  
-  
-  
-This command does the opposite and pulls a directory from a remote system onto our server  
-  
-`rsync -a username@remote_host:/home/username/dir1 place_to_sync_on_local_machine`  
-  
-Like cp and similar tools, the source is always the first argument, and the destination is always the second  
+
+ 
   
   
 We can use ownCloud to restore databases from our VMs
