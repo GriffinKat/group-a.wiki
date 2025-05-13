@@ -76,72 +76,136 @@ Management
   
 Puppet  
   
-rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/
+`rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
   
 Nagios  
   
-rsync -a /etc/nagios4/ group-a@20.40.64.18:/etc/nagios4/
+`rsync -a /etc/nagios4/ group-a@20.40.64.18:/etc/nagios4/`  
   
-rsync -a /etc/nagios-plugins/ group-a@20.40.64.18:/etc/nagios-plugins/
+`rsync -a /etc/nagios-plugins/ group-a@20.40.64.18:/etc/nagios-plugins/`  
   
-rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/
+`rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
   
 NTP  
   
-rsync -a /etc/ntp.conf group-a@20.40.64.18:/etc/ntp.conf
+`rsync -a /etc/ntp.conf group-a@20.40.64.18:/etc/ntp.conf`  
   
 Firewall  
   
-rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/
+`rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
 System Config  
     
-rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts
+`rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
   
-rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname
+`rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
   
   
 Application Server  
   
 ownCloud  
   
-rsync -a /var/www/owncloud/ group-a@20.40.64.18:/var/www/owncloud/
+`rsync -a /var/www/owncloud/ group-a@20.40.64.18:/var/www/owncloud/`  
   
 Apache  
   
-rsync -a /etc/apache2/ group-a@20.40.64.18:/etc/apache2/
+`rsync -a /etc/apache2/ group-a@20.40.64.18:/etc/apache2/`  
   
 PHP  
   
-rsync -a /etc/php/7.4/ group-a@20.40.64.18:/etc/php/7.4/
+`rsync -a /etc/php/7.4/ group-a@20.40.64.18:/etc/php/7.4/`  
   
 Puppet Agent  
   
-rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/
+`rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
   
 NRPE  
   
-rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg
+`rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
   
-rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/
+`rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
   
 Firewall  
   
-rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/
+`rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
 System Config  
   
-rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts
+`rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
   
-rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname
+`rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
   
   
 Database Server  
   
- 
-
-
   
+MariaDB Config  
+  
+`rsync -a /etc/mysql/ group-a@20.40.64.18:/etc/mysql/`  
+  
+`rsync -a 50-server.cnf group-a@20.40.64.18:50-server.cnf`  
+  
+Puppet Agent Config  
+  
+`rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
+  
+NRPE Config  
+  
+`rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
+  
+`rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
+  
+`rsync -a /etc/nagios-plugins group-a@20.40.64.18:/etc/nagios-plugins`  
+  
+Firewall Rules  
+  
+`rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
+  
+System Config  
+  
+`rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`   
+  
+`rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
+  
+  
+Backup Server   
+  
+Prometheus  
+  
+`rsync -a /usr/local/bin/prometheus/ group-a@20.40.64.18:/usr/local/bin/prometheus/`  
+  
+`rsync -a prometheus.yml group-a@20.40.64.18:prometheus.yml`  
+  
+`rsync -a /etc/systemd/system/prometheus.service group-a@20.40.64.18:/etc/systemd/system/prometheus.service`  
+  
+Node Exporter  
+  
+`rsync -a /usr/local/bin/node_exporter/ group-a@20.40.64.18:/usr/local/bin/node_exporter/`  
+  
+`rsync -a /etc/systemd/system/node_exporter.service group-a@20.40.64.18:/etc/systemd/system/node_exporter.service`  
+  
+Puppet Agent Config  
+  
+`rsync -a /etc/puppetlabs/puppet/ group-a@20.40.64.18:/etc/puppetlabs/puppet/`  
+  
+NRPE Config   
+  
+`rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
+  
+`rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
+  
+`rsync -a /etc/nagios-plugins group-a@20.40.64.18:/etc/nagios-plugins`  
+  
+Firewall Rules  
+  
+`rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
+  
+System Config  
+  
+`rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
+  
+`rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
+
 6. Recovery Procedures  
   
 How to restore directories and configuration files  
