@@ -177,10 +177,37 @@ Prometheus
   
 `rsync -a group-a@20.40.64.18:/usr/local/bin/prometheus/ /usr/local/bin/prometheus/`  
   
-rsync -a group-a@20.40.64.18:/usr/local/bin/prometheus/ /usr/local/bin/prometheus/
+`rsync -a group-a@20.40.64.18:/usr/local/bin/prometheus/ /usr/local/bin/prometheus/`  
   
-
-
+`rsync -a group-a@20.40.64.18:/etc/systemd/system/prometheus.service /etc/systemd/system/prometheus.service`  
+  
+Node Exporter  
+  
+`rsync -a group-a@20.40.64.18:/usr/local/bin/node_exporter/ /usr/local/bin/node_exporter/`  
+  
+`rsync -a group-a@20.40.64.18:/etc/systemd/system/node_exporter.service /etc/systemd/system/node_exporter.service`  
+  
+Puppet Agent Config  
+  
+`rsync -a group-a@20.40.64.18:/etc/puppetlabs/puppet/ /etc/puppetlabs/puppet/`  
+  
+NRPE Config  
+  
+`rsync -a group-a@20.40.64.18:/etc/nagios/nrpe.cfg /etc/nagios/nrpe.cfg`  
+  
+rsync -a group-a@20.40.64.18:/usr/lib/nagios/plugins/ /usr/lib/nagios/plugins/
+  
+`rsync -a group-a@20.40.64.18:/etc/nagios-plugins /etc/nagios-plugins`  
+  
+Firewall Rules   
+  
+`rsync -a group-a@20.40.64.18:/etc/ufw/ /etc/ufw/` 
+  
+System Config  
+  
+`rsync -a group-a@20.40.64.18:/etc/hosts /etc/hosts`  
+  
+`rsync -a group-a@20.40.64.18:/etc/hostname /etc/hostname`  
 
 
   
