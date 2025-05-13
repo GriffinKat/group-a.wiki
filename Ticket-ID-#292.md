@@ -69,13 +69,85 @@ Cron job examples per server
 How long different backup types are kept  
 Justification (e.g., space, importance)  
   
+How to backup each server to remote VM  
+
+  
+Management  
+  
+Puppet  
+  
+rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/
+  
+Nagios  
+  
+rsync -a /etc/nagios4/ group-a@20.40.64.18:/etc/nagios4/
+  
+rsync -a /etc/nagios-plugins/ group-a@20.40.64.18:/etc/nagios-plugins/
+  
+rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/
+  
+NTP  
+  
+rsync -a /etc/ntp.conf group-a@20.40.64.18:/etc/ntp.conf
+  
+Firewall  
+  
+rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/
+  
+System Config  
+    
+rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts
+  
+rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname
+  
+  
+Application Server  
+  
+ownCloud  
+  
+rsync -a /var/www/owncloud/ group-a@20.40.64.18:/var/www/owncloud/
+  
+Apache  
+  
+rsync -a /etc/apache2/ group-a@20.40.64.18:/etc/apache2/
+  
+PHP  
+  
+rsync -a /etc/php/7.4/ group-a@20.40.64.18:/etc/php/7.4/
+  
+Puppet Agent  
+  
+rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/
+  
+NRPE  
+  
+rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg
+  
+rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/
+  
+Firewall  
+  
+rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/
+  
+System Config  
+  
+rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts
+  
+rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname
+  
+  
+Database Server  
+  
+ 
+
+
   
 6. Recovery Procedures  
   
 How to restore directories and configuration files  
   
 
-Managment Server  
+Management Server  
   
   
 Puppet  
