@@ -22,71 +22,53 @@
   
   
 
+   
   
-Backup and Recovery Plan - Documentation Structure Outline  
-  
-1. Introduction  
+### Introduction  
   
 The Purpose of our backup and recovery plan is to have very clear instructions on what to do when our server is wiped so we can quickly restore all of the configuration files, databases and system level files  
+<br>
   
-We will use MySQL dump to backup the database for Mariadb and ownCloud and Rsync to backup our files to a remote server   
+### Backup Strategy  
+<br> 
 
-  
-2. Backup Strategy  
-  
-Backup methods  
-   
-Rsync can be used to backup all of our servers and applications  
-SSH can be used to transfer files  
-Cron can be used to automatically create backups  
-Puppet  
-
-  
-https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories  
-  
-Tools used  
-  
-  
-3. Backup Matrix by Server  
-  
-mgmt-x (Puppet Master)  
-app-x (ownCloud/Web Server)  
-db-x (Database Server)  
-backup-x (Backup Node)  
-  
-  
-4. Backup Schedule  
-  
-Cron job examples per server  
-  
-  
-
-  
-How to backup each server to remote VM  
-Our team has been allocated a backup storage server with the IP Address 20.40.64.18  
-  
-We can use Rsync to backup directories from our VMs,   
-  
+Our team has been allocated a backup storage server with the IP Address 20.40.64.18. We can use Rsync to backup directories from our VMs  
+<br>
+We will use MySQL dump to backup the database for Mariadb and ownCloud    
+<br>
+<br> 
+### How to backup each server to remote VM using Rsync  
+<br>
   
 This command pushes a local directory to a remote system  
-  
+<br>
+
 `rsync -a ~/dir1 username@remote_host:destination_directory`  
-  
-  
+<br>
+
 This command does the opposite and pulls a directory from a remote system onto our server  
+<br>
   
 `rsync -a username@remote_host:/home/username/dir1 place_to_sync_on_local_machine`  
+<br>
+    
+Like cp and similar tools, the source is always the first argument, and the destination is always the second  
+<br>
   
-Like cp and similar tools, the source is always the first argument, and the destination is always the second 
-
+https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories  
+<br>
+<br>
   
-Management  
+Here are the Rsync commands to push data to our remote server  
+<br>
   
-Puppet  
+## Management  
+  
+### Puppet  
   
 `rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
   
-Nagios  
+### Nagios  
   
 `rsync -a /etc/nagios4/ group-a@20.40.64.18:/etc/nagios4/`  
   
@@ -94,70 +76,70 @@ Nagios
   
 `rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
   
-NTP  
+### NTP  
   
 `rsync -a /etc/ntp.conf group-a@20.40.64.18:/etc/ntp.conf`  
   
-Firewall  
+### Firewall  
   
 `rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
-System Config  
+### System Config  
     
 `rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
   
 `rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
   
   
-Application Server  
+## Application Server  
   
-ownCloud  
+### ownCloud  
   
 `rsync -a /var/www/owncloud/ group-a@20.40.64.18:/var/www/owncloud/`  
   
-Apache  
+### Apache  
   
 `rsync -a /etc/apache2/ group-a@20.40.64.18:/etc/apache2/`  
   
-PHP  
+### PHP  
   
 `rsync -a /etc/php/7.4/ group-a@20.40.64.18:/etc/php/7.4/`  
   
-Puppet Agent  
+### Puppet Agent  
   
 `rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
   
-NRPE  
+### NRPE  
   
 `rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
   
 `rsync -a /usr/lib/nagios/plugins/ group-a@20.40.64.18:/usr/lib/nagios/plugins/`  
   
-Firewall  
+### Firewall  
   
 `rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
-System Config  
+### System Config  
   
 `rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
   
 `rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
   
   
-Database Server  
+## Database Server  
   
   
-MariaDB Config  
+### MariaDB Config  
   
 `rsync -a /etc/mysql/ group-a@20.40.64.18:/etc/mysql/`  
   
 `rsync -a 50-server.cnf group-a@20.40.64.18:50-server.cnf`  
   
-Puppet Agent Config  
+### Puppet Agent Config  
   
 `rsync -a /etc/puppetlabs/ group-a@20.40.64.18:/etc/puppetlabs/`  
   
-NRPE Config  
+### NRPE Config  
   
 `rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
   
@@ -165,20 +147,20 @@ NRPE Config
   
 `rsync -a /etc/nagios-plugins group-a@20.40.64.18:/etc/nagios-plugins`  
   
-Firewall Rules  
+### Firewall Rules  
   
 `rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
-System Config  
+### System Config  
   
 `rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`   
   
 `rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
   
   
-Backup Server   
+## Backup Server   
   
-Prometheus  
+### Prometheus  
   
 `rsync -a /usr/local/bin/prometheus/ group-a@20.40.64.18:/usr/local/bin/prometheus/`  
   
@@ -186,17 +168,17 @@ Prometheus
   
 `rsync -a /etc/systemd/system/prometheus.service group-a@20.40.64.18:/etc/systemd/system/prometheus.service`  
   
-Node Exporter  
+### Node Exporter  
   
 `rsync -a /usr/local/bin/node_exporter/ group-a@20.40.64.18:/usr/local/bin/node_exporter/`  
   
 `rsync -a /etc/systemd/system/node_exporter.service group-a@20.40.64.18:/etc/systemd/system/node_exporter.service`  
   
-Puppet Agent Config  
+### Puppet Agent Config  
   
 `rsync -a /etc/puppetlabs/puppet/ group-a@20.40.64.18:/etc/puppetlabs/puppet/`  
   
-NRPE Config   
+### NRPE Config   
   
 `rsync -a /etc/nagios/nrpe.cfg group-a@20.40.64.18:/etc/nagios/nrpe.cfg`  
   
@@ -204,30 +186,32 @@ NRPE Config
   
 `rsync -a /etc/nagios-plugins group-a@20.40.64.18:/etc/nagios-plugins`  
   
-Firewall Rules  
+### Firewall Rules  
   
 `rsync -a /etc/ufw/ group-a@20.40.64.18:/etc/ufw/`  
   
-System Config  
+### System Config  
   
 `rsync -a /etc/hosts group-a@20.40.64.18:/etc/hosts`  
   
 `rsync -a /etc/hostname group-a@20.40.64.18:/etc/hostname`  
+  
+  
+  
+### Recovery Procedures  
+  
+Here are the commands to restore directories and configuration files  
+  
 
-6. Recovery Procedures  
-  
-How to restore directories and configuration files  
-  
-
-Management Server  
+## Management Server  
   
   
-Puppet  
+### Puppet  
   
 `rsync -a group-a@20.40.64.18:/etc/puppetlabs/ /etc/puppetlabs/`  
   
   
-Nagios  
+### Nagios  
   
 `rsync -a group-a@20.40.64.18:/etc/nagios4/ /etc/nagios4/`  
   
@@ -236,67 +220,67 @@ Nagios
 `rsync -a group-a@20.40.64.18:/usr/lib/nagios/plugins/ /usr/lib/nagios/plugins/`  
   
   
-NTP  
+### NTP  
   
 `rsync -a group-a@20.40.64.18:/etc/ntp.conf /etc/ntp.conf`  
   
-Firewall  
+### Firewall  
   
 `rsync -a group-a@20.40.64.18:/etc/ufw/ /etc/ufw/`
   
-System Config  
+### System Config  
   
 `rsync -a group-a@20.40.64.18:/etc/hosts /etc/hosts`  
   
 `rsync -a group-a@20.40.64.18:/etc/hostname /etc/hostname`  
   
   
-Application server  
+## Application server  
   
   
-ownCloud  
+### ownCloud  
   
 `rsync -a group-a@20.40.64.18:/var/www/owncloud/ /var/www/owncloud/`  
   
-Apache  
+### Apache  
   
 `rsync -a group-a@20.40.64.18:/etc/apache2/ /etc/apache2/`  
   
-PHP  
+### PHP  
   
 `rsync -a group-a@20.40.64.18:/etc/php/7.4/ /etc/php/7.4/`  
   
-Puppet Agent  
+### Puppet Agent  
   
 `rsync -a group-a@20.40.64.18:/etc/puppetlabs/ /etc/puppetlabs/`  
   
-NRPE  
+### NRPE  
   
 `rsync -a group-a@20.40.64.18:/etc/nagios/nrpe.cfg /etc/nagios/nrpe.cfg`  
   
 `rsync -a group-a@20.40.64.18:/usr/lib/nagios/plugins/ /usr/lib/nagios/plugins/`  
   
-Firewall  
+### Firewall  
 
 `rsync -a group-a@20.40.64.18:/etc/ufw/ /etc/ufw/`  
   
-System Config  
+### System Config  
   
 `rsync -a group-a@20.40.64.18:/etc/hosts /etc/hosts`  
   
 `rsync -a group-a@20.40.64.18:/etc/hostname /etc/hostname`  
   
-Database  
+### Database  
   
 `rsync -a group-a@20.40.64.18:/etc/mysql/ /etc/mysql/`  
   
 `rsync -a group-a@20.40.64.18:50-server.cnf 50-server.cnf`  
   
-Puppet Agent Config  
+### Puppet Agent Config  
   
 `rsync -a group-a@20.40.64.18:/etc/puppetlabs/ /etc/puppetlabs/`  
   
-NRPE Config  
+### NRPE Config  
   
 `rsync -a group-a@20.40.64.18:/etc/nagios/nrpe.cfg /etc/nagios/nrpe.cfg`  
   
@@ -304,20 +288,20 @@ NRPE Config
   
 `rsync -a group-a@20.40.64.18:/etc/nagios-plugins /etc/nagios-plugins`  
   
-Firewall Rules  
+### Firewall Rules  
   
 `rsync -a group-a@20.40.64.18:/etc/ufw/ /etc/ufw/`  
   
-System Config  
+### System Config  
   
 `rsync -a group-a@20.40.64.18:/etc/hosts /etc/hosts`  
   
 `rsync -a group-a@20.40.64.18:/etc/hostname /etc/hostname`  
    
   
-Backup  
+## Backup  
   
-Prometheus  
+### Prometheus  
   
 `rsync -a group-a@20.40.64.18:/usr/local/bin/prometheus/ /usr/local/bin/prometheus/`  
   
@@ -325,17 +309,17 @@ Prometheus
   
 `rsync -a group-a@20.40.64.18:/etc/systemd/system/prometheus.service /etc/systemd/system/prometheus.service`  
   
-Node Exporter  
+### Node Exporter  
   
 `rsync -a group-a@20.40.64.18:/usr/local/bin/node_exporter/ /usr/local/bin/node_exporter/`  
   
 `rsync -a group-a@20.40.64.18:/etc/systemd/system/node_exporter.service /etc/systemd/system/node_exporter.service`  
   
-Puppet Agent Config  
+### Puppet Agent Config  
   
 `rsync -a group-a@20.40.64.18:/etc/puppetlabs/puppet/ /etc/puppetlabs/puppet/`  
   
-NRPE Config  
+### NRPE Config  
   
 `rsync -a group-a@20.40.64.18:/etc/nagios/nrpe.cfg /etc/nagios/nrpe.cfg`  
   
@@ -343,11 +327,11 @@ rsync -a group-a@20.40.64.18:/usr/lib/nagios/plugins/ /usr/lib/nagios/plugins/
   
 `rsync -a group-a@20.40.64.18:/etc/nagios-plugins /etc/nagios-plugins`  
   
-Firewall Rules   
+### Firewall Rules   
   
 `rsync -a group-a@20.40.64.18:/etc/ufw/ /etc/ufw/` 
   
-System Config  
+### System Config  
   
 `rsync -a group-a@20.40.64.18:/etc/hosts /etc/hosts`  
   
@@ -360,13 +344,6 @@ rsync -a username@remote_host:/home/username/dir1 place_to_sync_on_local_machine
 
  
   
-  
-We can use ownCloud to restore databases from our VMs
-  
-  
-7. Validation Procedures  
-  
-How backups are verified  
   
 
 
