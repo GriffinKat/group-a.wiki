@@ -1,6 +1,15 @@
 # Backup and recovery plan 
+<br>
+<br>
 
-## Catalog of critical data on each server   
+
+[Backup and recovery plan.xlsx](https://github.com/user-attachments/files/20198171/Backup.and.recovery.plan.xlsx)
+<br>
+<br>
+
+## Catalog of critical data on each server  
+
+   
   
 
 ### Management Server Critical Data  
