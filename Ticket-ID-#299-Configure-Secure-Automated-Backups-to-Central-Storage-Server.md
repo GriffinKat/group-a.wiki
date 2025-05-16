@@ -47,69 +47,17 @@
 
    **Backup Script for apps-a server:**
 
-   ```
-     #!/bin/bash
-     exec >> /var/log/backup.log 2>&1
-
-     RSYNC_OPTS="-avz -e \"ssh -i /etc/backup/.ssh/id_rsa\""
-     DEST="group-a@20.40.64.18:/home/group-a/app"
-
-     # 4x Daily Backups
-     rsync $RSYNC_OPTS /var/www/owncloud/ $DEST/owncloud/
-     rsync $RSYNC_OPTS /etc/apache2/ $DEST/apache2/
-     rsync $RSYNC_OPTS /etc/php/7.4/ $DEST/php/
-     rsync $RSYNC_OPTS /etc/puppetlabs/ $DEST/etc/puppetlabs/
-     rsync $RSYNC_OPTS /opt/puppetlabs/ $DEST/opt/puppetlabs/
-     rsync $RSYNC_OPTS /etc/nagios/nrpe.cfg $DEST/nrpe/
-     rsync $RSYNC_OPTS /usr/lib/nagios/plugins/ $DEST/nagios-plugins-lib/
-     rsync $RSYNC_OPTS /etc/nagios-plugins/ $DEST/nagios-plugins/
-     
-     # Weekly (Sunday only)
-     DAY=$(date +%u)
-     if [ "$DAY" -eq 7 ]; then
-        rsync $RSYNC_OPTS /etc/ufw/ $DEST/ufw/
-        rsync $RSYNC_OPTS /etc/hosts $DEST/system-config/
-        rsync $RSYNC_OPTS /etc/hostname $DEST/system-config/
-     fi
-   ```
-
-   ![image](https://github.com/user-attachments/assets/f321ac6e-60d3-442d-a281-767530755cdf)
-
+   ![image](https://github.com/user-attachments/assets/37980e23-96b8-45ec-ae9b-720445e4cbe5)
 
    **Backup Script for mgmt-a server:**
 
-   ```
-     #!/bin/bash
-     exec >> /var/log/backup.log 2>&1
-
-     RSYNC_OPTS="-avz -e \"ssh -i /etc/backup/.ssh/id_rsa\""
-     DEST="group-a@20.40.64.18:/home/group-a/mgmt"
-
-     # Daily backups
-     rsync $RSYNC_OPTS /etc/puppetlabs/ $DEST/etc/puppetlabs/
-     rsync $RSYNC_OPTS /opt/puppetlabs/ $DEST/opt/puppetlabs/
-     rsync $RSYNC_OPTS /etc/nagios4/ $DEST/nagios4/
-     rsync $RSYNC_OPTS /etc/nagios-plugins/ $DEST/nagios-plugins/
-     rsync $RSYNC_OPTS /usr/lib/nagios/plugins/ $DEST/nagios-plugins-lib/
-     rsync $RSYNC_OPTS /etc/ntp.conf $DEST/ntp/
-
-     # Weekly (Sunday)
-     DAY=$(date +%u)
-     if [ "$DAY" -eq 7 ]; then
-        rsync $RSYNC_OPTS /etc/ufw/ $DEST/ufw/
-        rsync $RSYNC_OPTS /etc/hosts $DEST/system-config/
-        rsync $RSYNC_OPTS /etc/hostname $DEST/system-config/
-     fi
-   ```
-
-   ![image](https://github.com/user-attachments/assets/4c874032-a5cf-41a7-90e3-7e70da92bac8)
+   ![image](https://github.com/user-attachments/assets/a27b4273-a710-4813-badb-321686715de9)
 
    Similary, below is the screenshot of the backup script for db-a and backup-a server respectively.
 
-   ![image](https://github.com/user-attachments/assets/f26dd55f-7d5b-4a27-a78d-52be994d5242)
+   ![image](https://github.com/user-attachments/assets/f0816240-537b-4fc9-84cc-1fb359fa4c22)
 
-   ![image](https://github.com/user-attachments/assets/6c4212c9-7a00-4d75-81dd-e4e04ee6f00d)
-
+   ![image](https://github.com/user-attachments/assets/eebcc77f-baa4-487f-8b69-a5541197f8d8)
 
 ## Automation & Monitoring
 
@@ -140,13 +88,30 @@
      
    * Validation
      * Test backup integrity checks
+        
+       Below are the screenshots of successful distribution of scripts using puppet and setting up cron jobs for running the script 4 times daily.
 
-       
-![image](https://github.com/user-attachments/assets/5bd19f66-942e-4929-afad-e71bca5555ec)
+       ![image](https://github.com/user-attachments/assets/f0882c68-a49a-40c3-8c91-ce89451ef43f)
 
-     * Verify restore procedures
-     * Document backup/restore workflows
+       ![image](https://github.com/user-attachments/assets/e3fcbc42-d2ab-418a-af8a-fb41368f9181)
 
+       ![image](https://github.com/user-attachments/assets/11f774d6-b753-4eae-badd-61ba773368d0)
+
+       ![image](https://github.com/user-attachments/assets/60ba70f8-6010-4d2a-844e-aab185c096b2)
+
+       ![image](https://github.com/user-attachments/assets/13859d68-0514-4b87-9176-cad5fc9fc368)
+
+       ![image](https://github.com/user-attachments/assets/89f14bd0-05b6-4efc-be54-02b2ccfe811c)
+
+       ![image](https://github.com/user-attachments/assets/a8f947ee-5721-4810-8592-7a70b510832e)
+
+       ![image](https://github.com/user-attachments/assets/a9b48028-9866-4b0b-94ae-6943059eb15f)
+
+       Below is the screenshot of the offsite backup server, after the backup scripts were run from individual servers.
+
+       ![image](https://github.com/user-attachments/assets/3037f39b-0e10-4635-800b-eb9d7ae2bc50)
+
+       The files were backed up on the offsite backup server.
 
 
 
