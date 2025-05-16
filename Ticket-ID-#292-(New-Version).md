@@ -23,7 +23,7 @@
 
    **Backup Strategy Matrix**
 
-   ![image](https://github.com/user-attachments/assets/9624bd1a-cea5-4e0a-8145-86d9a57a50c3)
+   ![image](https://github.com/user-attachments/assets/dffdc996-8f46-42ee-8d85-d27d1623cee1)
 
    **Backup Job Rotation Policy**
 
@@ -35,33 +35,33 @@
    
    * Restore ownCloud files:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/owncloud/ /var/www/owncloud/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/owncloud/ /var/www/owncloud/`
 
    * Restore Apache and PHP configs:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/apache2/ /etc/apache2/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/apache2/ /etc/apache2/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/php/ /etc/php/7.4/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/php/ /etc/php/7.4/`
 
    * Restore Puppet and Nagios configs:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/etc/puppetlabs/ /etc/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/etc/puppetlabs/ /etc/puppetlabs/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/opt/puppetlabs/ /opt/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/opt/puppetlabs/ /opt/puppetlabs/`
  
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/nrpe/ /etc/nagios/nrpe.cfg`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/nrpe/ /etc/nagios/nrpe.cfg`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/nagios-plugins/ /etc/nagios-plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/nagios-plugins/ /etc/nagios-plugins/`
 
    * Restore firewall and hostname:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/ufw/ /etc/ufw/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/ufw/ /etc/ufw/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/system-config/hosts /etc/hosts`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/system-config/hosts /etc/hosts`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/app/system-config/hostname /etc/hostname`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/app/system-config/hostname /etc/hostname`
 
    * Restart services:
 
@@ -77,7 +77,7 @@
 
    * Restore MySQL Database Dumps:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/db-dumps/ /home/group-a/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/db-dumps/ /home/group-a/`
 
    * Import them into MySQL (run as root):
 
@@ -87,21 +87,21 @@
 
    * Restore MySQL Server Configuration:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/mysql-config/ /etc/mysql/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/mysql-config/ /etc/mysql/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/mysql-config/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/mysql-config/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf`
 
    * Restore Puppet and Nagios configs:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/etc/puppetlabs/ /etc/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/etc/puppetlabs/ /etc/puppetlabs/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/opt/puppetlabs/ /opt/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/opt/puppetlabs/ /opt/puppetlabs/`
  
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/nrpe/ /etc/nagios/nrpe.cfg`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/nrpe/ /etc/nagios/nrpe.cfg`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/nagios-plugins/ /etc/nagios-plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/nagios-plugins/ /etc/nagios-plugins/`
 
      Restart NRPE if needed:
     
@@ -109,11 +109,11 @@
 
    * Restore firewall and hostname:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/ufw/ /etc/ufw/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/ufw/ /etc/ufw/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/system-config/hosts /etc/hosts`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/system-config/hosts /etc/hosts`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/db/system-config/hostname /etc/hostname`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/db/system-config/hostname /etc/hostname`
 
    ### **3. backup-a – Local Backup Server**
 
@@ -121,11 +121,11 @@
      
      Restore Prometheus binary:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/prometheus/bin/ /usr/local/bin/prometheus/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/prometheus/bin/ /usr/local/bin/prometheus/`
 
      Restore Prometheus systemd service:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/prometheus/service/prometheus.service /etc/systemd/system/prometheus.service`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/prometheus/service/prometheus.service /etc/systemd/system/prometheus.service`
 
      Reload systemd and start Prometheus:
 
@@ -137,11 +137,11 @@
    
      Restore Node Exporter binary:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/node_exporter/bin/ /usr/local/bin/node_exporter/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/node_exporter/bin/ /usr/local/bin/node_exporter/`
 
      Restore Node Exporter systemd service:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/node_exporter/service/node_exporter.service /etc/systemd/system/node_exporter.service`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/node_exporter/service/node_exporter.service /etc/systemd/system/node_exporter.service`
 
      Reload systemd and start Node Exporter:
 
@@ -151,15 +151,15 @@
 
    * Restore Puppet and Nagios configs:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/etc/puppetlabs/ /etc/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/etc/puppetlabs/ /etc/puppetlabs/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/opt/puppetlabs/ /opt/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/opt/puppetlabs/ /opt/puppetlabs/`
  
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/nrpe/ /etc/nagios/nrpe.cfg`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/nrpe/ /etc/nagios/nrpe.cfg`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/nagios-plugins/ /etc/nagios-plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/nagios-plugins/ /etc/nagios-plugins/`
 
      Restart NRPE if needed:
     
@@ -167,27 +167,27 @@
 
    * Restore firewall and hostname:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/ufw/ /etc/ufw/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/ufw/ /etc/ufw/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/system-config/hosts /etc/hosts`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/system-config/hosts /etc/hosts`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/system-config/hostname /etc/hostname`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/backup/system-config/hostname /etc/hostname`
 
    ### **4. mgmt-a – Management Server**
 
    * Restore Puppet Configuration:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/etc/puppetlabs/ /etc/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/etc/puppetlabs/ /etc/puppetlabs/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/opt/puppetlabs/ /opt/puppetlabs/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/opt/puppetlabs/ /opt/puppetlabs/`
 
    * Restore Nagios Core (Central Monitoring)
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/nagios4/ /etc/nagios4/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/nagios4/ /etc/nagios4/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/nagios-plugins/ /etc/nagios-plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/nagios-plugins/ /etc/nagios-plugins/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/nagios-plugins-lib/ /usr/lib/nagios/plugins/`
 
      Restart Nagios service:
 
@@ -195,15 +195,15 @@
 
    * Restore NTP (Time Sync Config)
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/mgmt/ntp/ntp.conf /etc/ntp.conf`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/ntp/ntp.conf /etc/ntp.conf`
 
    * Restore firewall and hostname:
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/ufw/ /etc/ufw/`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/ufw/ /etc/ufw/`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/system-config/hosts /etc/hosts`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/system-config/hosts /etc/hosts`
 
-     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/backup/system-config/hostname /etc/hostname`
+     `rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" group-a@20.40.64.18:/home/group-a/storage/mgmt/system-config/hostname /etc/hostname`
 
 ## IP & DNS Contingency Planning
 
