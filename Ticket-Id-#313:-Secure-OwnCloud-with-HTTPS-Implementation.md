@@ -2,7 +2,7 @@ OwnCloud is using HTTP, this exposes user credentials. We need to change the cer
   
 We can use a tool called LetsEncrypt to change the certificate and cron jobs to make sure it renews after 90 days when the certificate expires  
   
-First we have to install certbot on our system  
+### Step 1: Install CertBot  
   
 I used this tutorial  
 https://certbot.eff.org/instructions?ws=apache&os=snap  
@@ -46,9 +46,38 @@ To make sure that certbot automatically renew run the command
 ![{30EBBAFA-6C8B-49B1-88C0-C89952EE9138}](https://github.com/user-attachments/assets/afd838c9-3fea-436e-b9fa-68eee4c096fa)
 
 
-
-
+### Step 2: Configure ownCloud to use Let's Encrypt  
   
+First we must prepare certbots environment using the following command  
+  
+sudo certbot register --agree-tos --email cosgbf1@student.op.ac.nz
+  
+![{805AFDD2-0240-4343-91E8-674AD60951E5}](https://github.com/user-attachments/assets/a260876e-fe4c-4351-bc6d-df17705927e6)  
+  
+The email address used can be updated using the following command  
+  
+sudo certbot register --update-registration --email <your-email-address>  
+  
+### Create Let’s Encrypt’s Config Files  
+  
+Change into the Let'sEncrypt directory  
+  
+`cd /etc/letsencrypt`  
+  
+Issue this command but change the domain name to our ownCloud domain  
+  
+`sudo touch cli.ini list.sh renew.sh renew-cron.sh delete.sh <your-domain-name>.sh`  
+  
+`sudo touch cli.ini list.sh renew.sh renew-cron.sh delete.sh group-a.op-bit.nz.sh`  
+  
+Make all of these files executable except cli.ini using the command:  
+  
+`sudo chmod +x *.sh`  
+  
+
+
+### Step 2: Set up a cron job to renew the Let's Encrypt certificate after 60 days  
+Certbot can be forced to renew via options at any time as long as the certificate is valid.
 
 
   
