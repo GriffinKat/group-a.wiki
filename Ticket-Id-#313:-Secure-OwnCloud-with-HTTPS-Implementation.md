@@ -1,13 +1,18 @@
-OwnCloud is using HTTP, this exposes user credentials. We need to change the certificate it uses to HTTPS  
+# OwnCloud is using HTTP, this exposes user credentials. We need to change the certificate it uses to HTTPS  
   
-We can use a tool called LetsEncrypt to change the certificate and cron jobs to make sure it renews after 90 days when the certificate expires  
+## We can use a tool called LetsEncrypt to change the certificate and cron jobs to make sure it renews after 90 days when the certificate expires  
   
 ### Step 1: Install CertBot  
   
-I used this tutorial  
-https://certbot.eff.org/instructions?ws=apache&os=snap  
-to install certbot  
+I used this tutorial to install certbot  
   
+https://certbot.eff.org/instructions?ws=apache&os=snap  
+    
+ 
+  
+### Here are the steps used in that tutorial    
+  
+<br>
 First you must select the software and package manager you are using, we are using Apache and Snap  
   
 In order to ascertain if you are using pip or snap on Ubuntu you run the commands  
@@ -19,10 +24,13 @@ snap version
 ![image](https://github.com/user-attachments/assets/73d26d70-0cb3-49de-a24b-29fa0d0df007)
 
   
-We know we are running Apache based on the doumentation  
+We know we are running Apache based on the doumentation here:  
   
-![{1653947C-ACAE-4698-B781-082354DC5B66}](https://github.com/user-attachments/assets/613b92eb-d9f3-4c83-b164-b2a725d9e539)
-  
+https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23278:-Deploy-and-Configure-ownCloud-Enterprise-File-Sharing-Platform  
+<br>
+<br>
+You can select 'Apache' and 'Snap' from the drop down menu to get the correct tutorial for our system  
+<br>
 ![{F2B7294C-3202-41EA-8085-26340CCA3F68}](https://github.com/user-attachments/assets/041a9133-da69-4df6-a449-172797dad1e5)  
   
   
@@ -43,7 +51,7 @@ We need to check that certbot can be run using the command:
   
 `sudo certbot --apache`  
   
-To make sure that certbot automatically renew run the command  
+To make sure that certbot automatically renews run the command  
   
 `sudo certbot renew --dry-run`  
   
@@ -91,7 +99,9 @@ authenticator = webroot
   
 I have chosen not to uncomment the post-hook command, I'm not sure if they're necessary to our project  
   
-  
+<br>
+<br>
+<br>
   
 ### We need to add to our created scripts and edit the path in them to reflect the path that our machine uses for certbot  
   
@@ -104,8 +114,9 @@ You can find the path to certbot using the command
 ### This is our path  
   
 
-`/usr/bin/certbot`  
+`/usr/bin/`  
   
+I got stuck here because I updated all of the scripts to use the path LE_PATH="/usr/bin/certbot" but it should just be LE_PATH="/usr/bin/"  
   
 ### Edit the 'list.sh' file with the following command  
   
@@ -118,7 +129,7 @@ You can find the path to certbot using the command
 LE_PATH="/usr/bin/"  
 LE_CB="certbot"  
   
-"$LE_PATH/$LE_CB" certificates  
+"$LE_PATH/$LE_CB" certificates 
     
 ![{2FEA7C99-B115-4249-AFCF-D1729C80F50D}](https://github.com/user-attachments/assets/d6a49d0c-c88a-47d7-a212-a56ba11449f7)  
   
@@ -197,7 +208,7 @@ LE_CB="certbot"
   
 \# Assumes that example.com www.example.com and subdomain.example.com are the domains  
 \# that you want a certificate for  
-export DOMAINS="-d group-a.op-bit.nz -d www.group-a.op-bit.nz -d group-a.op-bit.nz"  
+export DOMAINS="-d group-a.op-bit.nz"  
   
 "$LE_PATH/$LE_CB" certonly --config /etc/letsencrypt/cli.ini "$DOMAINS" # --dry-run  
 
@@ -244,7 +255,7 @@ You can see now that ownCloud is using HTTPS
   
 ## Enable HSTS header in Apache config  
   
-Use this command to make sure that enable headers in Apache   
+Use this command to enable headers in Apache   
   
 `sudo a2enmod headers # Ubuntu, Debian and SUSE variants`  
   
