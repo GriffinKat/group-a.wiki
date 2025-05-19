@@ -227,11 +227,14 @@ In the home folder enter the command:
   
 `sudo crontab -e`  
   
+![{6FFB74CB-D449-4BD8-A262-499FEEEC0D9A}](https://github.com/user-attachments/assets/4ec642be-b972-49ca-8852-e50f60f97c8b)  
+  
 Add the following at the end of the existing configuration  
   
 `30 03 * * 6 /etc/letsencrypt/renew-cron.sh`  
   
-![{6FFB74CB-D449-4BD8-A262-499FEEEC0D9A}](https://github.com/user-attachments/assets/4ec642be-b972-49ca-8852-e50f60f97c8b)
+![{0120B0E3-C943-4E26-B146-AA1E3AAA5400}](https://github.com/user-attachments/assets/dd65a73a-70a5-458f-8bff-5eda9ce9c8cd)  
+  
   
 After you save and exit the file, the new job will have been added to the Cron job scheduler  
   
