@@ -115,9 +115,13 @@ Execute the command on the `db-a` server to apply the updated `NRPE` module conf
 ```bash
 sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime
 ```
+![image](https://github.com/user-attachments/assets/0121628e-f1b9-4f5c-b518-6e655b0e7be0)
 
-![Screenshot 2025-05-21 135304](https://github.com/user-attachments/assets/0120e3aa-8878-4bf8-a1e8-7fa0f507e16e)
+Restart the `nagios-nrpe-server`:
 
+```bash
+sudo systemctl restart nagios-nrpe-server.service
+```
 ---
 
 ### Trigger a Manual Test
@@ -139,4 +143,58 @@ logger "ERROR: TEST ERROR MESSAGE"
 
 ![image](https://github.com/user-attachments/assets/4fad6783-f2e3-4ebe-bb98-01fccb97fcd5)
 
+---
 
+### Run Remote NRPE Test
+
+From the mgmt server:
+
+```bash
+/usr/lib/nagios/plugins/check_nrpe -H db-a -c check_db_syslog_patterns
+```
+![image](https://github.com/user-attachments/assets/93385bc4-0520-4504-9004-05b90159b08f)
+
+---
+
+### Define Nagios Service in Puppet
+
+Modify the `config.pp` file within the `nagios` module to add a service definition for monitoring syslog alerts
+
+```puppet
+  # Syslog alert service for db-a
+  nagios_service { "syslog-alerts":
+    service_description     => "Syslog Log Alerts",
+    host_name               => "db-a",
+    check_command           => "check_nrpe!check_db_syslog_patterns",
+    max_check_attempts      => 3,
+    retry_interval          => 1,
+    check_interval          => 5,
+    check_period            => "24x7",
+    notification_interval   => 30,
+    notification_period     => "24x7",
+    notification_options    => "w,u,c,r",
+    contact_groups          => "admins,slackgroup",
+    target                  => "/etc/nagios4/conf.d/ppt_services.cfg",
+    mode                    => "0644",
+  }
+```
+![image](https://github.com/user-attachments/assets/1e753ea0-b65e-442d-866e-160de675834b)
+
+Apply with:
+
+```bash
+sudo /opt/puppetlabs/bin/puppet agent --test
+```
+
+![image](https://github.com/user-attachments/assets/a3865789-814a-4601-b9b3-e03aef0f88bb)
+
+Restart Nagios and Apache to Apply Service:
+
+```bash
+sudo systemctl restart nagios4.service
+```
+
+```bash
+sudo systemctl restart apache2.service
+```
+---
