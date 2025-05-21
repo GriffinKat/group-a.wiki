@@ -118,5 +118,25 @@ sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --ve
 
 ![Screenshot 2025-05-21 135304](https://github.com/user-attachments/assets/0120e3aa-8878-4bf8-a1e8-7fa0f507e16e)
 
+---
+
+### Trigger a Manual Test
+
+Run script manually:
+
+```bash
+sudo -u nagios /usr/lib/nagios/plugins/check_db_syslog_patterns.sh
+```
+Evidence before simulating an error:
+
+![Screenshot 2025-05-21 141216](https://github.com/user-attachments/assets/410ad2b4-cae0-43b8-9a36-f58f4acfa917)
+
+Simulate an error:
+
+```bash
+logger "ERROR: TEST ERROR MESSAGE"
+```
+
+![image](https://github.com/user-attachments/assets/4fad6783-f2e3-4ebe-bb98-01fccb97fcd5)
 
 
