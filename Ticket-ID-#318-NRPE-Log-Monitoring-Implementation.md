@@ -230,6 +230,10 @@ Nagios WEB UI with `CRITICAL` status for 10 entry
 
 ![image](https://github.com/user-attachments/assets/e1036eb2-fe1a-4828-9527-75713aff64c3)
 
+Slack notifications received:
+
+![image](https://github.com/user-attachments/assets/a9f7aa5a-62bc-46e5-b664-80379cabc0a8)
+
 ---
 
 ### Cleanup After Testing
@@ -237,5 +241,7 @@ Nagios WEB UI with `CRITICAL` status for 10 entry
 ```bash
 sudo truncate -s 0 /var/log/syslog
 ```
+
+![image](https://github.com/user-attachments/assets/788540de-f250-4b37-8e39-8d553ebfda24)
 
 ---
