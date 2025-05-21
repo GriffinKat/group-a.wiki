@@ -8,7 +8,7 @@ Stopping the service should trigger an auto restart by Nagios
 We should verify this process works using the Nagios web UI and system logs  
   
   
-I am creating the script in   
+I am creating the script in the plugins folder, then check_nrpe can be used to execute it remotely on our database and app servers   
   
 `/usr/lib/nagios/plugins`  
   
