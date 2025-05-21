@@ -154,6 +154,10 @@ From the mgmt server:
 ```
 ![image](https://github.com/user-attachments/assets/93385bc4-0520-4504-9004-05b90159b08f)
 
+Evidence NRPE responds to checks within 3-10 second
+
+![image](https://github.com/user-attachments/assets/f0906540-cdbc-40ab-ab05-e9ea44ab4a0f)
+
 ---
 
 ### Define Nagios Service in Puppet
@@ -197,4 +201,41 @@ sudo systemctl restart nagios4.service
 ```bash
 sudo systemctl restart apache2.service
 ```
+---
+
+### Validation Procedures for Syslog Monitoring
+
+Use the logger command to simulate log entries:
+
+```bash
+logger "WARNING: TEST ERROR MESSAGE"
+logger "ERROR: TEST ERROR MESSAGE"
+logger "CRITICAL: TEST ERROR MESSAGE"
+```
+**Repeat the above to increase the number of matching entries (e.g., 10+ to reach CRITICAL threshold)**
+
+Nagios WEB UI with `OK` status for 1 entry
+
+![image](https://github.com/user-attachments/assets/9115a5f9-7a41-433c-8ddd-18e611be3f5a)
+
+Nagios WEB UI with `WARNING` status for 4 entry
+
+![image](https://github.com/user-attachments/assets/b5d4bee1-6a69-4aff-8658-3a691a148b32)
+
+![image](https://github.com/user-attachments/assets/619f71e0-9612-4c19-8e91-f1ddcb140a05)
+
+Nagios WEB UI with `CRITICAL` status for 10 entry
+
+![image](https://github.com/user-attachments/assets/d815136f-7c01-416b-975b-bb3a19b32006)
+
+![image](https://github.com/user-attachments/assets/e1036eb2-fe1a-4828-9527-75713aff64c3)
+
+---
+
+### Cleanup After Testing
+
+```bash
+sudo truncate -s 0 /var/log/syslog
+```
+
 ---
