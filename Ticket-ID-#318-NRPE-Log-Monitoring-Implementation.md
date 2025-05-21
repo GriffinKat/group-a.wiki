@@ -90,6 +90,14 @@ Grant Read Access to `/var/log/syslog` for `nagios` user:
 ```bash
 sudo usermod -aG adm nagios
 ```
-
 **NOTE: Allows the nagios user to read `/var/log/syslog`, which is group-owned by `adm`**
+
+Then reboot the system or log out the user session:
+
+```bash
+sudo logout
+```
+Just restarting the `nagios-nrpe-server` is not enough — group membership only applies after a new session is started (i.e., reboot or re-login)
+
+
 
