@@ -245,3 +245,7 @@ sudo truncate -s 0 /var/log/syslog
 ![image](https://github.com/user-attachments/assets/788540de-f250-4b37-8e39-8d553ebfda24)
 
 ---
+
+Ticket Reference- https://rt.dataraster.com/Ticket/Display.html?id=318
+
+---
