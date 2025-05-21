@@ -10,7 +10,7 @@ We should verify this process works using the Nagios web UI and system logs
   
 I am creating the script in   
   
-`/etc/puppetlabs/code/modules/nagios/manifests`  
+`/usr/lib/nagios/plugins`  
   
 I will use 
   
@@ -18,7 +18,7 @@ I will use
   
 To make it executable  
   
-![{4F09A393-8F1B-4416-A78B-AB261E6856A7}](https://github.com/user-attachments/assets/bf307723-91a8-4257-b945-d1c034ed2c1e)  
+![{711D7612-4889-4FD6-9666-F07FAC776B42}](https://github.com/user-attachments/assets/87d4c4fc-3dac-4eca-9f96-35f1e6f2a80a)  
   
 In order to see if the service is running I add this to the script  
   
@@ -30,11 +30,9 @@ status=$(systemctl is-active nagios-nrpe-server)
     `echo "NRPE service is NOT running. Status: $status"  `  
 `fi  `  
   
-![{1E807354-AC4B-4DB8-87F0-5CCBCDC6EF6F}](https://github.com/user-attachments/assets/472c0705-255f-4357-873f-4402f26cc67a)  
+![{412FEB30-642C-4817-9E6C-27BB76E6701A}](https://github.com/user-attachments/assets/d039d87d-ab38-4583-8a2a-63aa07c73822)  
   
-When we run the script now we get the result  
-  
-![{C3C14EC2-145E-4B95-9F3C-0A333F467F2A}](https://github.com/user-attachments/assets/4a85eb79-7955-406a-bce8-7ff75cbf487a)  
+
   
 
 
