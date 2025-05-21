@@ -29,11 +29,11 @@ PATTERNS="ERROR|CRITICAL|WARNING"
 
 Define volume thresholds:
 
-- OK: Less than 3 matches
+- OK: Less than 3 matches ✅
 
-- WARNING: 3 to 9 matches
+- WARNING: 3 to 9 matches ⚠️
 
-- CRITICAL: 10 or more matches
+- CRITICAL: 10 or more matches ❌
 
 ---
 
@@ -63,3 +63,32 @@ else
   exit 0
 fi
 ```
+Make it executable:
+```bash
+sudo chmod +x /usr/lib/nagios/plugins/check_db_syslog_patterns.sh
+```
+
+![Screenshot 2025-05-21 133512](https://github.com/user-attachments/assets/013356a9-f78f-48f0-9879-03325c305e0a)
+
+---
+
+### Ensure Script Runs as `nagios` user
+
+Make sure your script has the correct permissions:
+
+```bash
+sudo chown nagios:nagios /usr/lib/nagios/plugins/check_db_syslog_patterns.sh
+```
+
+```bash
+sudo chmod 755 /usr/lib/nagios/plugins/check_db_syslog_patterns.sh
+```
+
+![Screenshot 2025-05-21 134009](https://github.com/user-attachments/assets/eeb61b90-774b-4dd7-b554-4af80c0edc1b)
+
+Grant Read Access to /var/log/syslog for nagios User:
+```bash
+sudo usermod -aG adm nagios
+```
+**NOTE: Allows the nagios user to read `/var/log/syslog`, which is group-owned by `adm`**
+
