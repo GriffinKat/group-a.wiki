@@ -99,5 +99,24 @@ sudo logout
 ```
 Just restarting the `nagios-nrpe-server` is not enough — group membership only applies after a new session is started (i.e., reboot or re-login)
 
+---
+
+### Add NRPE Command Configuration
+
+Update the `nrpe.cfg` file within the `nrpe` module on the `mgmt-a` server and add a new command definition for the syslog monitoring check.
+
+```puppet
+command[check_db_syslog_patterns]=/usr/lib/nagios/plugins/check_db_syslog_patterns.sh
+```
+![image](https://github.com/user-attachments/assets/f2931c07-cb22-4bd0-8b6c-20b972ec7155)
+
+Execute the command on the `db-a` server to apply the updated `NRPE` module configuration.
+
+```bash
+sudo /opt/puppetlabs/puppet/bin/puppet agent --server=mgmt-a --no-daemonize --verbose --onetime
+```
+
+![Screenshot 2025-05-21 135304](https://github.com/user-attachments/assets/0120e3aa-8878-4bf8-a1e8-7fa0f507e16e)
+
 
 
