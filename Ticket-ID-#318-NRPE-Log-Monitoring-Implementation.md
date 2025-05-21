@@ -86,9 +86,10 @@ sudo chmod 755 /usr/lib/nagios/plugins/check_db_syslog_patterns.sh
 
 ![Screenshot 2025-05-21 134009](https://github.com/user-attachments/assets/eeb61b90-774b-4dd7-b554-4af80c0edc1b)
 
-Grant Read Access to /var/log/syslog for nagios User:
+Grant Read Access to `/var/log/syslog` for `nagios` user:
 ```bash
 sudo usermod -aG adm nagios
 ```
+
 **NOTE: Allows the nagios user to read `/var/log/syslog`, which is group-owned by `adm`**
 
