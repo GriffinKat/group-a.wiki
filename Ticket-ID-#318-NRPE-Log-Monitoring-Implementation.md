@@ -246,6 +246,6 @@ sudo truncate -s 0 /var/log/syslog
 
 ---
 
-Ticket Reference- https://rt.dataraster.com/Ticket/Display.html?id=318
+## Ticket Reference- https://rt.dataraster.com/Ticket/Display.html?id=318
 
 ---
