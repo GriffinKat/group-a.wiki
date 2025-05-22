@@ -1,4 +1,4 @@
-# Steps to Implement NRPE Log Monitoring for Syslog
+# Implementing NRPE Log Monitoring for Syslog
 
 ## Summary
 
