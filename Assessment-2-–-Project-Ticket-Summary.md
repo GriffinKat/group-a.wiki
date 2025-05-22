@@ -17,3 +17,11 @@
  🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23323-Implement-Automated-MySQL-Backups-Using-mysqldump
 
 ---
+
+---
+
+## 💾 Ticket ID #329: Puppet-Managed OwnCloud User Creation for Client Onboarding
+
+ 🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23329-Puppet%E2%80%90Managed-OwnCloud-User-Creation-for-Client-Onboarding
+
+---
