@@ -8,9 +8,9 @@ Stopping the service should trigger an auto restart by Nagios
 We should verify this process works using the Nagios web UI and system logs  
   
   
-I am creating the script in the plugins folder, then check_nrpe can be used to execute it remotely on our database and app servers   
+I am creating the script called restart_nrpe.sh in the plugins folder, then check_nrpe can be used to execute it remotely on our database and app servers   
   
-`/usr/lib/nagios/plugins`  
+`/usr/lib/nagios/plugins/restart_nrpe.sh`  
   
 I will use 
   
@@ -32,8 +32,16 @@ status=$(systemctl is-active nagios-nrpe-server)
   
 ![{412FEB30-642C-4817-9E6C-27BB76E6701A}](https://github.com/user-attachments/assets/d039d87d-ab38-4583-8a2a-63aa07c73822)  
   
-
   
+Creating a unit file in the home directory of the mgmt server  
+  
+`sudo nano restart_nrpe.service`  
+  
+  
+![{190E901A-172B-4538-8E33-6E072555A49C}](https://github.com/user-attachments/assets/e8c0a3db-36cb-4e4e-8ad9-78c3ce0b1ce4)  
+  
+
+
 
 
 
