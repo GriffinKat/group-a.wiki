@@ -1,47 +1,73 @@
-The nagios-nrpe-server service on a monitored node may unexpectedly stop, causing monitoring failures.
-Instead of relying on manual fixes, your task is to simulate a self-healing mechanism using Nagios event handlers to automatically detect the failure and restart the service  
+### Nagios NRPE server service can stop causing issues, we want a way to fix this automatically. We can do this with Nagios event handlers   
   
-We need to create an event handler script named restart_nrpe.sh and configure Nagios to trigger the script when NRPE becomes critical.  
+First we will create a script in the NRPE puppet module of the mgmt server in the files folder  
   
-Stopping the service should trigger an auto restart by Nagios  
+`sudo touch restart_nrpe.sh ` 
   
-We should verify this process works using the Nagios web UI and system logs  
-  
-  
-I am creating the script called restart_nrpe.sh in the plugins folder, then check_nrpe can be used to execute it remotely on our database and app servers   
-  
-`/usr/lib/nagios/plugins/restart_nrpe.sh`  
-  
-I will use 
+and make it executable  
   
 `chmod a+x restart_nrpe.sh`  
   
-To make it executable  
+![image](https://github.com/user-attachments/assets/61d3fe12-25ba-488f-8ff3-9944c063cc4e)  
   
-![{711D7612-4889-4FD6-9666-F07FAC776B42}](https://github.com/user-attachments/assets/87d4c4fc-3dac-4eca-9f96-35f1e6f2a80a)  
+### We will then add this code to the script which checks if nrpe is running and if not restarts it  
   
-In order to see if the service is running I add this to the script  
-  
+#!/bin/bash
+
 status=$(systemctl is-active nagios-nrpe-server)
-   
-`if [ "$status" = "active" ]; then  `  
-    `echo "NRPE service is running."  `  
-`else  `  
-    `echo "NRPE service is NOT running. Status: $status"  `  
-`fi  `  
+
+if [ "$status" = "active" ]; then  
+    echo "NRPE service is running."  
+else  
+    echo "NRPE service is NOT running. Status: $status"  
+    sudo systemctl restart nagios-nrpe-server.service  
+fi  
   
-![{412FEB30-642C-4817-9E6C-27BB76E6701A}](https://github.com/user-attachments/assets/d039d87d-ab38-4583-8a2a-63aa07c73822)  
+ 
   
+![image](https://github.com/user-attachments/assets/31d6485d-a882-4afe-a8cb-7fb02f36e3ac)  
   
-Creating a unit file in the home directory of the mgmt server  
+We will then edit this file in /etc/puppetlabs/code/modules/nrpe/files/nrpe.cfg  
   
-`sudo nano restart_nrpe.service`  
+Adding this line at the end  
   
+`command[restart_nrpe]=/usr/local/bin/restart_nrpe.sh`  
   
-![{190E901A-172B-4538-8E33-6E072555A49C}](https://github.com/user-attachments/assets/e8c0a3db-36cb-4e4e-8ad9-78c3ce0b1ce4)  
+![image](https://github.com/user-attachments/assets/9922f7a0-f8b8-4e70-af89-7fa80699b180)
+  
+Add this code to the config.pp file of the nrpe module  
+ 
+class nrpe_restart::config {   
+file { '/usr/local/bin/restart_nrpe.sh':  
+  ensure  => file,  
+  owner   => 'nagios',  
+  group   => 'nagios',  
+  mode    => '0755',  
+  source  => 'puppet:///modules/nrpe/restart_nrpe.sh',  
+ }  
+}  
+
+![image](https://github.com/user-attachments/assets/3d0f8ae1-6408-485f-bebc-c73eb23dd850)  
+  
+### Create a Nagios event handler  
+  
+In the /etc/puppetlabs/code/modules/nagios/manifests folder edit the config.pp
+
+`sudo nano config.pp`  
   
 
+Add this code  
+  
+define service {
+    use                     generic-service
+    host_name               db-a,apps-a,backup-a
+    service_description     NRPE Daemon Process
+    check_command           check_nrpe
+    event_handler           restart-nrpe-handler
+}  
+  
+![image](https://github.com/user-attachments/assets/73808f5d-4661-49f5-ba6c-5e464f4eecb8)  
+  
+  
 
-
-
-
+  
