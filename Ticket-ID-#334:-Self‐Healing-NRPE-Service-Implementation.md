@@ -58,16 +58,25 @@ In the /etc/puppetlabs/code/modules/nagios/manifests folder edit the config.pp
 
 Add this code  
   
-define service {
-    use                     generic-service
-    host_name               db-a,apps-a,backup-a
-    service_description     NRPE Daemon Process
-    check_command           check_nrpe
-    event_handler           restart-nrpe-handler
+define service {  
+    use                     generic-service  
+    host_name               db-a,apps-a,backup-a  
+    service_description     NRPE Daemon Process  
+    check_command           check_nrpe  
+    event_handler           restart-nrpe-handler  
 }  
   
 ![image](https://github.com/user-attachments/assets/73808f5d-4661-49f5-ba6c-5e464f4eecb8)  
   
   
+also on the mgmt-a in the 
+/etc/nagios4/objects/commands.cfg
 
+  
+you have to define a command for the event handler
+  
+define command {  
+    command_name    restart-nrpe-handler  
+    command_line    /usr/lib/nagios/plugins/check_nrpe -H $HOSTADDRESS$ -c restart_nrpe  
+}  
   
