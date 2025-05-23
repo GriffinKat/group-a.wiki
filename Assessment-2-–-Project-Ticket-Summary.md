@@ -28,5 +28,6 @@
 
 ## 💾 Ticket ID #334: Self-Healing NRPE Service Implementation
 
-    (https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23334:-Self%E2%80%90Healing-NRPE-Service-Implementation)
+🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23334:-Self%E2%80%90Healing-NRPE-Service-Implementation
+    
     
