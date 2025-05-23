@@ -25,3 +25,8 @@
  🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23329-Puppet%E2%80%90Managed-OwnCloud-User-Creation-for-Client-Onboarding
 
 ---
+
+## 💾 Ticket ID #334: Self-Healing NRPE Service Implementation
+
+    (https://github.com/GriffinKat/group-a/wiki/Ticket-ID-%23334:-Self%E2%80%90Healing-NRPE-Service-Implementation)
+    
