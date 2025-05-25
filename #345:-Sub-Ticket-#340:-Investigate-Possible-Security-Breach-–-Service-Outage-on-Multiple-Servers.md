@@ -99,9 +99,9 @@ The diskbomb directory also needs to be removed as it is filling the diskspace
   
 This command will delete it  
   
-`sudo rm -rf /var/tmp/diskbomb/`  
+`sudo rm -rf /var/tmp/diskbom/`  
   
-![{44AA8A9D-3ADE-4A94-BFB6-4AB77FAC6267}](https://github.com/user-attachments/assets/cde36918-62ff-49a4-bad2-f93e6847dcae)  
+![{3DC18276-4DA3-4AEA-AE39-61E6CFBD3C0B}](https://github.com/user-attachments/assets/25876ea8-9666-403d-b024-6a5b5b53b961)  
   
 
 
