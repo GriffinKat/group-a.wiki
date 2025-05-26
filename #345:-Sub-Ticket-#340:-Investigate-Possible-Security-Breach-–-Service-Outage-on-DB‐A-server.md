@@ -1,8 +1,8 @@
-# A malicious script has been found on the Apps server that needs to be removed  
+# A malicious script located on the Apps server that is taking up diskspace   
   
 ![image](https://github.com/user-attachments/assets/a2192ecd-f6fa-4734-bbc6-1f3a3d77c53e)
 
-## Step 1: Locate a malicious script running on the Apps server  
+## Step 1: Locate the malicious script running on the Apps server  
  
   
 ### It is located in  
@@ -18,7 +18,7 @@
 `stat /usr/local/bin/tmp/sim_disk_attack.sh`  
   
 ### This command verifies that it is running  
-it has a process ID of 557544 showing it is active  
+It has a process ID of 557544 showing it is active  
   
 ![{048CA846-E0E8-4D13-A227-F9C8AB6E1FFD}](https://github.com/user-attachments/assets/e6254143-de48-4558-9f00-7aadd74c698e)  
   
@@ -32,6 +32,7 @@ it has a process ID of 557544 showing it is active
 `sudo kill -9 557544`    
   
 The -9 denotes forcefully killing a process  
+  
 557544 is the process ID of the script we want to stop running  
   
 ![{5B3B7AAC-6281-4778-AE7F-3C323BC52BFA}](https://github.com/user-attachments/assets/91efdb9c-07d7-4040-bd55-3c8c8715d176)  
@@ -46,11 +47,10 @@ As shown by running
   
 The script now has a new process ID even after killing its old one  
   
-The command  
+This command reveals that it is running as a service
   
 `sudo grep -r sim_disk_attack /etc/systemd/system/`  
-  
-### Reveals that it is running as a service  
+    
   
 ![{22F252CC-3F9A-44D9-913B-B3A011C73B55}](https://github.com/user-attachments/assets/34184f39-0116-42b0-854a-1c3999a37fe4)  
   
@@ -71,15 +71,15 @@ The command
 
 ## Step 3: Removing the service file  
   
-### Run the commands   
+### Run these commands to remove the service file  
   
 `sudo rm /etc/systemd/system/simdiskattack.service`  
-
-![{05814320-6E4A-4DF7-9123-D7F762357AC4}](https://github.com/user-attachments/assets/9d739c94-a831-42f7-8500-b1a8ebd8f2c6)  
   
 `sudo systemctl daemon-reload`  
   
 `sudo systemctl mask simdiskattack.service`  
+
+![{05814320-6E4A-4DF7-9123-D7F762357AC4}](https://github.com/user-attachments/assets/9d739c94-a831-42f7-8500-b1a8ebd8f2c6)  
   
 ![{2F1A78EF-C801-4E2B-BB5A-AE103DBA30A0}](https://github.com/user-attachments/assets/1193f068-a5b2-4929-98da-625dc10885b7)  
   
@@ -92,11 +92,13 @@ The command
   
 `sudo rm -f /usr/local/bin/sim_disk_attack.sh`  
   
-![{4C9A80D6-1C65-41CB-B8BD-474DFD6C9AE2}](https://github.com/user-attachments/assets/c80fc4c4-ef79-4ffe-9d76-63925a5e8b5e)  
-  
 `sudo rm -f /usr/local/bin/tmp/sim_disk_attack.sh`  
   
+![{4C9A80D6-1C65-41CB-B8BD-474DFD6C9AE2}](https://github.com/user-attachments/assets/c80fc4c4-ef79-4ffe-9d76-63925a5e8b5e)  
+  
 ![{2C623834-D4E1-4239-A0ED-63FE535BE159}](https://github.com/user-attachments/assets/2ced8499-a057-4b95-a784-83c4840c7fa6)  
+<br>
+
   
 ### This command removes the directory the script was in  
   
@@ -111,12 +113,18 @@ The command
   
 The diskbom directory also needs to be removed as it is filling the diskspace  
   
-This command will delete it  
+### This command will delete it  
   
 `sudo rm -rf /var/tmp/diskbom/`  
   
 ![{3DC18276-4DA3-4AEA-AE39-61E6CFBD3C0B}](https://github.com/user-attachments/assets/25876ea8-9666-403d-b024-6a5b5b53b961)  
   
+Disk Space Check is now displayed as 'OK' in Nagios  
+  
+![{1A2750A3-0EFD-4EAF-8822-0532EB6DFB5E}](https://github.com/user-attachments/assets/e3ae9446-341e-493e-8bdb-6167a195cbc5)  
+
+
+
 <br>
 <br>
 
