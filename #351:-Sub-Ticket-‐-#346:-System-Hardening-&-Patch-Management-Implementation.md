@@ -1,34 +1,34 @@
 # Harden SSH & Configure the fail2ban service to stop brute force password attacks
   
-### Step 1: Create a puppet module  
+## Step 1: Create a puppet module  
   
 ![{7F626A8A-A008-40F4-882D-BEE24CC59490}](https://github.com/user-attachments/assets/33a0dddd-e344-4035-8021-a3133405d164)  
   
-### Step 2: Create files to install fail2ban and harden ssh using jail.local
+## Step 2: Create files to install fail2ban and harden ssh using jail.local
   
   
 In the manifests directory create 'init.pp'  
   
 
-class fail2ban {  
-  package { 'fail2ban':  
-    ensure => installed,  
-  }  
-  
-  file { '/etc/fail2ban/jail.local':  
-    ensure  => file,  
-    source  => 'puppet:///modules/fail2ban/jail.local',  
-    owner   => 'root',  
-    group   => 'root',  
-    mode    => '0644',  
-    notify  => Service['fail2ban'],  
-  }  
-  
-  service { 'fail2ban':  
-    ensure => running,  
-    enable => true,  
-  }  
-}  
+`class fail2ban {  `  
+  `package { 'fail2ban':  `  
+    `ensure => installed,  `  
+  `}  `  
+    
+  `file { '/etc/fail2ban/jail.local':  `  
+    `ensure  => file,  `  
+    `source  => 'puppet:///modules/fail2ban/jail.local',  `  
+    `owner   => 'root',  `  
+    `group   => 'root',  `  
+    `mode    => '0644',  `  
+    `notify  => Service['fail2ban'],  `  
+  `}  `  
+   
+  `service { 'fail2ban':  `  
+    `ensure => running,  `  
+    `enable => true,  `  
+  `}  `  
+`}  `  
   
   
 ![{481D4B19-5EF4-4402-8FAB-FEF2BE658A3B}](https://github.com/user-attachments/assets/4ed7abb1-0b62-4017-b2fe-70653afbb09c)  
@@ -37,23 +37,23 @@ class fail2ban {
 In the files folder create 'jail.local'  
   
 
-[sshd]  
-enabled = true  
-port    = ssh  
-filter  = sshd  
-logpath = /var/log/auth.log  
-maxretry = 4  
-bantime  = 1800  
-findtime = 900  
+`[sshd]  `  
+`enabled = true  `  
+`port    = ssh  `  
+`filter  = sshd  `  
+`logpath = /var/log/auth.log  `  
+`maxretry = 4  `  
+`bantime  = 1800  `  
+`findtime = 900  `  
   
 ![{77AD225E-27A1-4794-A7D1-1A443B4D9EB6}](https://github.com/user-attachments/assets/7b5fabe3-7963-48b7-b068-72566591a4fd)
   
-In the /etc/puppetlabs/code/environments/production/manifests/site.pp file apply the module to the nodes by adding 'fail2ban' to each node  
+### In the /etc/puppetlabs/code/environments/production/manifests/site.pp file apply the module to the nodes by adding 'fail2ban' to each node  
   
 ![{E2D33F66-437E-4D9E-A30E-BF409CC432DE}](https://github.com/user-attachments/assets/d11e8142-e467-4798-b4c5-3908ffe2e21f)  
   
   
-Step 3: Test the configuration on the puppet nodes  
+## Step 3: Test the configuration on the puppet nodes  
   
 In each of the servers run the command  
   
@@ -71,7 +71,7 @@ In each of the servers run the command
 ![{08965E19-140C-4DF6-9306-E24BD75DBDFA}](https://github.com/user-attachments/assets/8e0b7be9-9a1a-4f41-b67b-44cd0086293c)  
   
   
-Step 4: Check if fail2ban is running using this command  
+## Step 4: Check if fail2ban is running using this command  
   
 `sudo systemctl status fail2ban`  
   
@@ -91,12 +91,46 @@ Step 4: Check if fail2ban is running using this command
 `sudo mkdir -p /etc/puppetlabs/code/environments/production/modules/system_update/manifests`   
   
 In the manifests directory create an init.pp file  
-`  `
+  
 `sudo nano /etc/puppetlabs/code/environments/production/modules/system_update/manifests/init.pp`  
   
-![{1CA2A3BB-7016-443B-BDD6-CF188641F1B9}](https://github.com/user-attachments/assets/4aaa42a1-6db4-4e7a-96f6-c4c7c3f74c67)  
+Then add this code to install 'Unattended Updates' which automatically updates packages  
   
-This code will create the system_update class that will fetch updates automatically, daily with the content => "APT::Periodic" command 
+`class system_update {`  
+  `# Step 1: Update APT cache`  
+  `exec { 'apt_update':`  
+    `command => '/usr/bin/apt-get update',`  
+    `path    => ['/usr/bin', '/usr/sbin'],`  
+  `}`  
+  
+  `# Step 2: Force upgrade of core APT-related packages`  
+  `$packages_to_upgrade = [`  
+    `'apt',`  
+    `'apt-utils',`  
+    `'apt-transport-https',`  
+    `'libapt-pkg6.0',`  
+  `]`  
+  
+  `$packages_to_upgrade.each |String $pkg| {`  
+    `exec { "upgrade_${pkg}":`  
+      `command => "/usr/bin/apt-get install -y ${pkg}",`  
+      `path    => ['/usr/bin', '/usr/sbin'],`  
+      `require => Exec['apt_update'],`  
+    `}`  
+  `}`  
+  
+  `# Optional: reboot if required`  
+  `exec { 'check_reboot':`  
+    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',`  
+    `onlyif  => '/usr/bin/test -f /var/run/reboot-required',`  
+    `path    => ['/usr/bin', '/usr/sbin', '/sbin'],`  
+  `}`  
+`}`  
+  
+![image](https://github.com/user-attachments/assets/b3c9bfc1-00ab-4d3c-b976-6267f4836d74)  
+
+<br>
+<br>
   
 Add 'system_update' to the end of each node in the /etc/puppetlabs/code/environment/production/manifests/site.pp  
   
@@ -117,21 +151,25 @@ Verify that the servers are all up to date with the command
 `apt list --upgradable`  
 
 ![{1CECAFCA-CD53-4E2E-8A3F-AC66F1181850}](https://github.com/user-attachments/assets/1af471c6-5208-40ce-9d4f-259ecb559f5c)  
+  
+![image](https://github.com/user-attachments/assets/9d03eb7c-1311-4600-8d91-a2556a98a1a5)  
+  
+![image](https://github.com/user-attachments/assets/8f9f3dc4-bc3f-4515-9fe7-1f5f73fbbd62)  
+  
 
+
+ 
+ 
+# Troubleshooting  
+   
+Some files were not updating on backup and db   
   
-`systemctl status unattended-upgrades`  
+![image](https://github.com/user-attachments/assets/6ea79312-292b-49b5-975c-d980aee9b97d)
+
+<br>
+<br>
   
-![{0567BF6F-E3AA-4996-B129-BBEF02A202A1}](https://github.com/user-attachments/assets/76b49b1a-3b8f-40ad-980e-ba3f6fff6626)  
-  
-![{2E9CCE1F-29C6-4B85-9482-CD7B80D52C64}](https://github.com/user-attachments/assets/c8750f96-5fb5-47a6-9acc-f661ae6932d7)  
-  
-![{D96ED1A2-2A31-451D-A5AF-50C52F440310}](https://github.com/user-attachments/assets/c6a80ce0-07f3-46b2-8d04-3cdb700df333)  
-  
-Some files were not updating on backup and db  
-  
-/etc/apt/apt.conf.d/50unattended-upgrades  
-  
-### Troubleshooting  
+In the configuration file of Unattended Upgrades I uncommented some lines to allow it to not just update security packages  
   
 `/etc/apt/apt.conf.d/50unattended-upgrades  `  
   
@@ -147,7 +185,81 @@ Also this line
   
 ![{C9305EF6-8521-4EFF-B08A-543C63279DD0}](https://github.com/user-attachments/assets/6df04101-ee21-41d3-914c-5c9446def070)
 
+I edited the init.pp file 
 
+```class system_update {```  
+  ```# Step 1: Update APT cache```  
+  ```exec { 'apt_update':```  
+    ```command => '/usr/bin/apt-get update',```   
+    ```path    => ['/usr/bin', '/usr/sbin'],```  
+  ```}```  
+  
+  ```# Step 2: Force upgrade of apt-utils```  
+  ```exec { 'upgrade_apt-utils':```  
+    ```command => '/usr/bin/apt-get install -y apt-utils',```  
+    ```path    => ['/usr/bin', '/usr/sbin'],```   
+    ```require => Exec['apt_update'],```  
+  ```}```  
+  
+  ```# Step 3: Force upgrade of apt```  
+  ```exec { 'upgrade_apt':```  
+    ```command => '/usr/bin/apt-get install -y apt',```  
+    ```path    => ['/usr/bin', '/usr/sbin'],```  
+    ```require => Exec['apt_update'],```  
+  ```}```  
+  
+  ```# Step 4: Force upgrade of libapt-pkg6.0```  
+  ```exec { 'upgrade_libapt-pkg6.0':```  
+    ```command => '/usr/bin/apt-get install -y libapt-pkg6.0',```  
+    ```path    => ['/usr/bin', '/usr/sbin'],```  
+    ```require => Exec['apt_update'],```  
+  ```}```  
+  
+  ```# Optional reboot if required```  
+  ```exec { 'check_reboot':```  
+    ```command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',```  
+    ```onlyif  => '/usr/bin/test -f /var/run/reboot-required',```  
+    ```path    => ['/usr/bin', '/usr/sbin', '/sbin'],```  
+  ```}```  
+```}```  
+  
+![image](https://github.com/user-attachments/assets/c957f0e6-37e5-44c5-9eff-90275d16dd64)    
+  
+After this I found that there was one update that hadn't applied to the backup app so I edited the init.pp file again to force it to update these packages  
+  
+`class system_update {`  
+  `# Step 1: Update APT cache`  
+  `exec { 'apt_update':`  
+    `command => '/usr/bin/apt-get update',`  
+    `path    => ['/usr/bin', '/usr/sbin'],`  
+  `}`  
+  
+  `# Step 2: Force upgrade of core APT-related packages`  
+  `$packages_to_upgrade = [`  
+    `'apt',`  
+    `'apt-utils',`  
+    `'apt-transport-https',`  
+    `'libapt-pkg6.0',`  
+  `]`  
+  
+  `$packages_to_upgrade.each |String $pkg| {`  
+    `exec { "upgrade_${pkg}":`  
+      `command => "/usr/bin/apt-get install -y ${pkg}",`  
+      `path    => ['/usr/bin', '/usr/sbin'],`  
+      `require => Exec['apt_update'],`  
+    `}`  
+  `}`  
+  
+  `# Optional: reboot if required`  
+  `exec { 'check_reboot':`  
+    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',`  
+    `onlyif  => '/usr/bin/test -f /var/run/reboot-required',`  
+    `path    => ['/usr/bin', '/usr/sbin', '/sbin'],`  
+  `}`  
+`}`  
+  
+![image](https://github.com/user-attachments/assets/b3c9bfc1-00ab-4d3c-b976-6267f4836d74)  
+  
 
 
 
