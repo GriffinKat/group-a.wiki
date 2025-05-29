@@ -86,48 +86,84 @@ In each of the servers run the command
 
 # Update all system packages across all assigned servers using Puppet  
   
-## Create a puppet module on the management server  
+## Create a puppet module on the management server in the puppetlabs directory  
   
-`sudo mkdir -p /etc/puppetlabs/code/environments/production/modules/system_update/manifests`   
+`sudo mkdir /etc/puppetlabs/code/modules/system_update`  
+  
+`sudo mkdir /etc/puppetlabs/code/modules/system_update/manifests`  
+  
+![image](https://github.com/user-attachments/assets/52c038b8-cf3f-4c08-a9f7-7effcf324439)  
   
 In the manifests directory create an init.pp file  
   
-`sudo nano /etc/puppetlabs/code/environments/production/modules/system_update/manifests/init.pp`  
+`sudo nano /etc/puppetlabs/code/modules/system_update/manifests/init.pp`  
+  
+![image](https://github.com/user-attachments/assets/45d7aa28-ecdf-4c8f-83fc-e2c4e075f059)
+  
   
 Then add this code to install 'Unattended Updates' which automatically updates packages  
   
 `class system_update {`  
+  
+  `# Step 0: Unhold important packages if held (e.g. initramfs-tools)`  
+  `['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg|  
+ {`  
+    `exec { "unhold_${pkg}":`  
+      `command => "/usr/bin/apt-mark unhold ${pkg}",`  
+      `path    => ['/usr/bin', '/usr/sbin'],`  
+      `onlyif  => "/usr/bin/apt-mark showhold | /bin/grep -q '^${pkg}'",`  
+    `}`  
+  `}`   
+  
   `# Step 1: Update APT cache`  
   `exec { 'apt_update':`  
     `command => '/usr/bin/apt-get update',`  
     `path    => ['/usr/bin', '/usr/sbin'],`  
   `}`  
   
-  `# Step 2: Force upgrade of core APT-related packages`  
-  `$packages_to_upgrade = [`  
-    `'apt',`  
-    `'apt-utils',`  
-    `'apt-transport-https',`  
-    `'libapt-pkg6.0',`  
-  `]`  
+  `# Step 2: Upgrade all safe packages`  
+  `exec { 'apt_upgrade':`  
+    `command => '/usr/bin/apt-get upgrade -y',`  
+    `path    => ['/usr/bin', '/usr/sbin'],`  
+    `require => Exec['apt_update'],`  
+  `}`  
   
-  `$packages_to_upgrade.each |String $pkg| {`  
-    `exec { "upgrade_${pkg}":`  
-      `command => "/usr/bin/apt-get install -y ${pkg}",`  
+  `# Step 3: Full upgrade including kernel, initramfs, etc.`  
+  `exec { 'apt_dist_upgrade':`  
+    `command => '/usr/bin/apt-get dist-upgrade -y',`  
+    `path    => ['/usr/bin', '/usr/sbin'],`  
+    `require => Exec['apt_upgrade'],`  
+  `}`  
+  
+  `# Step 4: Explicitly force-upgrade critical packages if not already upgraded`  
+  `['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {`  
+    `exec { "force_upgrade_${pkg}":`  
+      `command => "/usr/bin/apt-get install -y --only-upgrade ${pkg}",`  
       `path    => ['/usr/bin', '/usr/sbin'],`  
-      `require => Exec['apt_update'],`  
+      `require => Exec['apt_dist_upgrade'],`  
     `}`  
   `}`  
   
-  `# Optional: reboot if required`  
+  `# Step 5: Optional reboot if required`  
   `exec { 'check_reboot':`  
-    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',`  
+    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to system update."',`  
     `onlyif  => '/usr/bin/test -f /var/run/reboot-required',`  
     `path    => ['/usr/bin', '/usr/sbin', '/sbin'],`  
   `}`  
+  
 `}`  
   
-![image](https://github.com/user-attachments/assets/b3c9bfc1-00ab-4d3c-b976-6267f4836d74)  
+![image](https://github.com/user-attachments/assets/0b725a20-e0fd-42e4-b752-358514b0ffd6)
+  
+  | **Command**                  | **Purpose**                                                                                           |
+|-----------------------------|--------------------------------------------------------------------------------------------------------|
+| `apt-get update`            | Refreshes the APT package index, including security repositories like `jammy-security`.                |
+| `apt-get upgrade -y`        | Installs the latest versions of all installed packages that **don’t require dependency changes**; includes many security updates. |
+| `apt-get dist-upgrade -y`   | Installs updates that **require installing/removing packages**, such as kernel updates, `initramfs-tools`, or security patches with new dependencies. |
+|` **Reboot if required**  `    | If `/var/run/reboot-required` exists, a reboot is needed to fully apply updates (e.g., kernel/initramfs upgrades). |
+
+  
+  
 
 <br>
 <br>
@@ -138,7 +174,9 @@ Add 'system_update' to the end of each node in the /etc/puppetlabs/code/environm
   
 Check that the module works using this command  
   
-`sudo puppet agent --test`  
+`sudo puppet agent --test` OR
+
+sudo /opt/puppetlabs/bin/puppet agent --test    
   
 ![{66D15180-FBA8-4580-92BF-D85A9F91FAFC}](https://github.com/user-attachments/assets/1d0f2594-2b27-4e8e-b654-c508671c8e84)  
   
