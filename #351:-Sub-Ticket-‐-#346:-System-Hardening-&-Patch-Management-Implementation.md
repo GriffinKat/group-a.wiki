@@ -116,10 +116,39 @@ Verify that the servers are all up to date with the command
   
 `apt list --upgradable`  
 
-![{3F088473-130D-4FE8-B467-AEF2DD00EE24}](https://github.com/user-attachments/assets/386c5fa2-7069-4e2c-828c-fc364e7f97df)  
+![{1CECAFCA-CD53-4E2E-8A3F-AC66F1181850}](https://github.com/user-attachments/assets/1af471c6-5208-40ce-9d4f-259ecb559f5c)  
+
   
-This has not upgraded my server is not automatically updating  
+`systemctl status unattended-upgrades`  
   
+![{0567BF6F-E3AA-4996-B129-BBEF02A202A1}](https://github.com/user-attachments/assets/76b49b1a-3b8f-40ad-980e-ba3f6fff6626)  
+  
+![{2E9CCE1F-29C6-4B85-9482-CD7B80D52C64}](https://github.com/user-attachments/assets/c8750f96-5fb5-47a6-9acc-f661ae6932d7)  
+  
+![{D96ED1A2-2A31-451D-A5AF-50C52F440310}](https://github.com/user-attachments/assets/c6a80ce0-07f3-46b2-8d04-3cdb700df333)  
+  
+Some files were not updating on backup and db  
+  
+/etc/apt/apt.conf.d/50unattended-upgrades  
+  
+### Troubleshooting  
+  
+`/etc/apt/apt.conf.d/50unattended-upgrades  `  
+  
+
+![{68AB81E1-6BF5-4E51-8812-C8996C61A411}](https://github.com/user-attachments/assets/0618cd7b-5520-497c-82c8-62e1bb7db6c5)
+  
+Uncommenting this line  
+   
+![{8004A0AB-59EF-43F6-AD48-B282F07CA413}](https://github.com/user-attachments/assets/d3ef0bb9-303d-46d9-b5c0-27463af873ef)
+
+  
+Also this line  
+  
+![{C9305EF6-8521-4EFF-B08A-543C63279DD0}](https://github.com/user-attachments/assets/6df04101-ee21-41d3-914c-5c9446def070)
+
+
+
 
 
 
