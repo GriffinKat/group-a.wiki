@@ -157,6 +157,80 @@ Verify that the servers are all up to date with the command
 ![image](https://github.com/user-attachments/assets/8f9f3dc4-bc3f-4515-9fe7-1f5f73fbbd62)  
   
 
+# Harden SSH settings using Puppet  
+  
+###    • Disable root login  
+###    • Set a LoginGraceTime and maximum authentication attempts  
+  
+
+Create an SSH Hardening module using Puppet  
+  
+`sudo mkdir -p/etc/puppetlabs/code/environments/production/modules/ssh_hardening/manifests`  
+  
+`sudo nano/etc/puppetlabs/code/environments/production/modules/ssh_hardening/manifests/init.pp`  
+  
+`class ssh_hardening {`  
+  `file_line { 'Disable root login':`  
+    `path  => '/etc/ssh/sshd_config',`  
+    `line  => 'PermitRootLogin no',`  
+    `match => '^PermitRootLogin',`  
+  `}`  
+  
+  `file_line { 'Set LoginGraceTime':`  
+    `path  => '/etc/ssh/sshd_config',`  
+    `line  => 'LoginGraceTime 30',`  
+    `match => '^LoginGraceTime',`  
+  `}`  
+  
+  `file_line { 'Set MaxAuthTries':`  
+    `path  => '/etc/ssh/sshd_config',`  
+    `line  => 'MaxAuthTries 3',`  
+    `match => '^MaxAuthTries',`  
+  `}`  
+  
+  `service { 'ssh':`  
+    `ensure     => running,`  
+    `enable     => true,`  
+    `subscribe  => File_line['Disable root login'],`  
+  `}`  
+`}`  
+  
+![image](https://github.com/user-attachments/assets/85c1e18c-69a1-474f-8b95-e1b05c3f0e15)
+  
+Install the 'puppetlabs-stdlib' module, it lets you tweak specific lines in SSH config files using file_line without rewriting the whole file  
+   
+  
+`sudo puppet module install puppetlabs-stdlib`  
+  
+Add ssh_hardening to the site.pp file so it runs on the nodes  
+  
+![image](https://github.com/user-attachments/assets/05e93464-ec55-467c-a042-de2383d00928)
+  
+Apply the module to the nodes  
+  
+`sudo /opt/puppetlabs/bin/puppet agent --test `  
+  
+![image](https://github.com/user-attachments/assets/9ff3e030-266c-44f6-98e8-ba10b81028ce)  
+  
+![image](https://github.com/user-attachments/assets/c74a7c86-6591-4bde-ab94-dec8f500ad39)
+  
+![image](https://github.com/user-attachments/assets/04e46fb6-f5b8-4b31-b2b5-6aad6a3ed522)
+  
+
+Check that SSH has indeed been hardened by viewing the sshd_config file  
+  
+`grep -Ei 'PermitRootLogin|LoginGraceTime|MaxAuthTries' /etc/ssh/sshd_config`
+
+  
+![image](https://github.com/user-attachments/assets/564c3464-5e86-4062-ab78-cea3b7edaa27)
+  
+![image](https://github.com/user-attachments/assets/4e462ffb-003e-4bc5-8f5c-a760b1dc215f)
+  
+![image](https://github.com/user-attachments/assets/a065df99-2d96-4b81-90ed-c773e6fc0b6f)
+
+
+
+
 
  
  
@@ -261,77 +335,3 @@ After this I found that there was one update that hadn't applied to the backup a
 ![image](https://github.com/user-attachments/assets/b3c9bfc1-00ab-4d3c-b976-6267f4836d74)  
   
   
-# Harden SSH settings using Puppet  
-  
-###    • Disable root login  
-###    • Set a LoginGraceTime and maximum authentication attempts  
-  
-
-Create an SSH Hardening module using Puppet  
-  
-`sudo mkdir -p/etc/puppetlabs/code/environments/production/modules/ssh_hardening/manifests`  
-  
-`sudo nano/etc/puppetlabs/code/environments/production/modules/ssh_hardening/manifests/init.pp`  
-  
-`class ssh_hardening {`  
-  `file_line { 'Disable root login':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'PermitRootLogin no',`  
-    `match => '^PermitRootLogin',`  
-  `}`  
-  
-  `file_line { 'Set LoginGraceTime':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'LoginGraceTime 30',`  
-    `match => '^LoginGraceTime',`  
-  `}`  
-  
-  `file_line { 'Set MaxAuthTries':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'MaxAuthTries 3',`  
-    `match => '^MaxAuthTries',`  
-  `}`  
-  
-  `service { 'ssh':`  
-    `ensure     => running,`  
-    `enable     => true,`  
-    `subscribe  => File_line['Disable root login'],`  
-  `}`  
-`}`  
-  
-![image](https://github.com/user-attachments/assets/85c1e18c-69a1-474f-8b95-e1b05c3f0e15)
-  
-Install the 'puppetlabs-stdlib' module, it lets you tweak specific lines in SSH config files using file_line without rewriting the whole file  
-   
-  
-`sudo puppet module install puppetlabs-stdlib`  
-  
-Add ssh_hardening to the site.pp file so it runs on the nodes  
-  
-![image](https://github.com/user-attachments/assets/05e93464-ec55-467c-a042-de2383d00928)
-  
-Apply the module to the nodes  
-  
-`sudo /opt/puppetlabs/bin/puppet agent --test `  
-  
-![image](https://github.com/user-attachments/assets/9ff3e030-266c-44f6-98e8-ba10b81028ce)  
-  
-![image](https://github.com/user-attachments/assets/c74a7c86-6591-4bde-ab94-dec8f500ad39)
-  
-![image](https://github.com/user-attachments/assets/04e46fb6-f5b8-4b31-b2b5-6aad6a3ed522)
-  
-
-Check that SSH has indeed been hardened by viewing the sshd_config file  
-  
-`grep -Ei 'PermitRootLogin|LoginGraceTime|MaxAuthTries' /etc/ssh/sshd_config`
-
-  
-![image](https://github.com/user-attachments/assets/564c3464-5e86-4062-ab78-cea3b7edaa27)
-  
-![image](https://github.com/user-attachments/assets/4e462ffb-003e-4bc5-8f5c-a760b1dc215f)
-  
-![image](https://github.com/user-attachments/assets/a065df99-2d96-4b81-90ed-c773e6fc0b6f)
-
-
-
-
