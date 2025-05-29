@@ -96,7 +96,7 @@ In the manifests directory create an init.pp file
   
 ![{1CA2A3BB-7016-443B-BDD6-CF188641F1B9}](https://github.com/user-attachments/assets/4aaa42a1-6db4-4e7a-96f6-c4c7c3f74c67)  
   
-This code will create the system_update class that will fetch updates automatically, daily with the content => "...APT::Periodic..." command 
+This code will create the system_update class that will fetch updates automatically, daily with the content => "APT::Periodic" command 
   
 Add 'system_update' to the end of each node in the /etc/puppetlabs/code/environment/production/manifests/site.pp  
   
@@ -112,7 +112,14 @@ Check that the module works using this command
   
 ![{66C710A9-63B5-4767-98EB-9AE131125D08}](https://github.com/user-attachments/assets/44b41ffd-6bff-493a-98ad-ae290da25f51)  
   
+Verify that the servers are all up to date with the command  
+  
+`apt list --upgradable`  
 
+![{3F088473-130D-4FE8-B467-AEF2DD00EE24}](https://github.com/user-attachments/assets/386c5fa2-7069-4e2c-828c-fc364e7f97df)  
+  
+This has not upgraded my server is not automatically updating  
+  
 
 
 
