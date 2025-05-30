@@ -453,6 +453,9 @@ https://rt.dataraster.com/Ticket/Display.html?id=351
 
 # SSH Log Monitoring via Nagios (Puppet-Based)  
   
+This task has been completed and is documented here:  
+  
+  
 https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation  
   
 <br>
