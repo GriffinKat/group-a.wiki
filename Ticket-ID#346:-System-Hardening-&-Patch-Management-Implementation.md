@@ -240,6 +240,8 @@ This populated /var/log/auth.log with multiple Failed password entries from `ssh
 
 ---
 
+## Sub-Ticket for related tasks- https://github.com/GriffinKat/group-a/wiki/Sub%E2%80%90Ticket-ID-%23351-%E2%80%90-%23346:-System-Hardening-&-Patch-Management-Implementation
+
 ## Ticket Reference- https://rt.dataraster.com/Ticket/Display.html?id=346
 
 ---
