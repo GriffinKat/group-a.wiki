@@ -1,4 +1,12 @@
-# Harden SSH & Configure the fail2ban service to stop brute force password attacks
+# Harden SSH & Configure the fail2ban service to stop brute force password attacks  
+We were the unfortunate victims of an attack to our precious servers, because of this we need to update our security settings  
+  
+Hardening SSH means strengthening its security settings to reduce vulnerabilities  
+  
+fail2ban is a tool that scans log files and bans IPs showing malicious behavior — like too many failed SSH login attempts  
+  
+We will use Puppet to do this because it saves time, reduces errors and to ensure consistency  
+   
   
 ## Step 1: Create a puppet module  
   
@@ -181,6 +189,9 @@ Command:
   
 
 # Update all system packages across all assigned servers using Puppet  
+  
+We want to update our system packages automatically as it makes our servers more secure. Updates can include patches for new security vulnerabilities  
+  
   
 ## Create a puppet module on the management server in the puppetlabs directory  
   
@@ -431,8 +442,17 @@ Apply the module to the nodes
   
 ![image](https://github.com/user-attachments/assets/dac2f093-a672-4cb3-ac19-709995017d3b)
 
-
-
+<br>
+<br>
+  
+# SSH Log Monitoring via Nagios (Puppet-Based)  
+  
+https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation  
+  
+Ticket Reference:  
+  
+https://rt.dataraster.com/Ticket/Display.html?id=351  
+  
 
 
  
