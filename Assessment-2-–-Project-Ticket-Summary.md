@@ -49,4 +49,8 @@
 🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation
 
 ---
+  
+## 💾 Ticket ID #346 - Sub Ticket 351: System Hardening & Patch Management Implementation
+  
+🔗https://github.com/GriffinKat/group-a/wiki/Sub%E2%80%90Ticket-ID-%23351-%E2%80%90-%23346:-System-Hardening-&-Patch-Management-Implementation
     
