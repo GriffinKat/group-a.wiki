@@ -455,12 +455,9 @@ https://rt.dataraster.com/Ticket/Display.html?id=351
   
 https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation  
   
-
+<br>
+<br> 
   
-
-
- 
- 
 # 🎯 Troubleshooting Automatic Package Updates    
    
 Some files were not updating on backup and db   
