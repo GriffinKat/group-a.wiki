@@ -10,25 +10,28 @@
 In the manifests directory create 'init.pp'  
   
 
-`class fail2ban {  `  
-  `package { 'fail2ban':  `  
-    `ensure => installed,  `  
-  `}  `  
-    
-  `file { '/etc/fail2ban/jail.local':  `  
-    `ensure  => file,  `  
-    `source  => 'puppet:///modules/fail2ban/jail.local',  `  
-    `owner   => 'root',  `  
-    `group   => 'root',  `  
-    `mode    => '0644',  `  
-    `notify  => Service['fail2ban'],  `  
-  `}  `  
-   
-  `service { 'fail2ban':  `  
-    `ensure => running,  `  
-    `enable => true,  `  
-  `}  `  
-`}  `  
+```puppet
+class fail2ban {
+  package { 'fail2ban':
+    ensure => installed,
+  }
+
+  file { '/etc/fail2ban/jail.local':
+    ensure  => file,
+    source  => 'puppet:///modules/fail2ban/jail.local',
+    owner   => 'root',
+    group   => 'root',
+    mode    => '0644',
+    notify  => Service['fail2ban'],
+  }
+
+  service { 'fail2ban':
+    ensure => running,
+    enable => true,
+  }
+}
+```
+`  
   
   
 ![{481D4B19-5EF4-4402-8FAB-FEF2BE658A3B}](https://github.com/user-attachments/assets/4ed7abb1-0b62-4017-b2fe-70653afbb09c)  
@@ -37,18 +40,23 @@ In the manifests directory create 'init.pp'
 In the files folder create 'jail.local'  
   
 
-`[sshd]  `  
-`enabled = true  `  
-`port    = ssh  `  
-`filter  = sshd  `  
-`logpath = /var/log/auth.log  `  
-`maxretry = 4  `  
-`bantime  = 1800  `  
-`findtime = 900  `  
+```ini
+[sshd]
+enabled   = true
+port      = ssh
+filter    = sshd
+logpath   = /var/log/auth.log
+maxretry  = 4
+bantime   = 1800
+findtime  = 900
+```
+  
   
 ![{77AD225E-27A1-4794-A7D1-1A443B4D9EB6}](https://github.com/user-attachments/assets/7b5fabe3-7963-48b7-b068-72566591a4fd)
   
-### In the /etc/puppetlabs/code/environments/production/manifests/site.pp file apply the module to the nodes by adding 'fail2ban' to each node  
+Apply the module to the nodes by adding 'fail2ban' to each node in 'Site.pp'  
+  
+`/etc/puppetlabs/code/environments/production/manifests/site.pp `
   
 ![{E2D33F66-437E-4D9E-A30E-BF409CC432DE}](https://github.com/user-attachments/assets/d11e8142-e467-4798-b4c5-3908ffe2e21f)  
   
@@ -83,6 +91,42 @@ In each of the servers run the command
   
 ![{F2853357-D0AB-46F1-8B77-9AA3F62CCD73}](https://github.com/user-attachments/assets/03cb3de1-5fe5-46fd-80b2-2a4eb6015452)  
   
+## Simulate failed SSH login attempts and verify Fail2Ban bans IPs  
+  
+![image](https://github.com/user-attachments/assets/8a59c9de-fdfd-4601-b7ed-9f0f2e631138)
+  
+![image](https://github.com/user-attachments/assets/8186d691-3f1e-4965-b94c-8a1b045ebc42)
+  
+![image](https://github.com/user-attachments/assets/8bfd8771-e2da-4613-a6da-43d42a202c39)
+  
+
+## Confirm fail2ban-client status shows SSH jail active and banning  
+  
+Command:  
+  
+`sudo fail2ban-client status sshd`  
+  
+  
+### Mgmt:  
+  
+![image](https://github.com/user-attachments/assets/a4905dfc-9b85-49b5-9e1e-26bd6bbaf99f)
+  
+### Backup-a:   
+  
+![image](https://github.com/user-attachments/assets/210458f7-c7eb-4420-99d7-13609eeecbd8)
+  
+### Apps-a:  
+  
+![image](https://github.com/user-attachments/assets/851d5582-fd86-43b0-8df5-90c8066fd6e4)
+  
+### Database:  
+  
+![image](https://github.com/user-attachments/assets/d77c07ab-5dc0-4227-b23d-ad930d897a5f)
+  
+
+
+
+  
 
 # Update all system packages across all assigned servers using Puppet  
   
@@ -103,55 +147,57 @@ In the manifests directory create an init.pp file
   
 Then add this code to install 'Unattended Updates' which automatically updates packages  
   
-`class system_update {`  
-  
-  `# Step 0: Unhold important packages if held (e.g. initramfs-tools)`  
-  `['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg|  
- {`  
-    `exec { "unhold_${pkg}":`  
-      `command => "/usr/bin/apt-mark unhold ${pkg}",`  
-      `path    => ['/usr/bin', '/usr/sbin'],`  
-      `onlyif  => "/usr/bin/apt-mark showhold | /bin/grep -q '^${pkg}'",`  
-    `}`  
-  `}`   
-  
-  `# Step 1: Update APT cache`  
-  `exec { 'apt_update':`  
-    `command => '/usr/bin/apt-get update',`  
-    `path    => ['/usr/bin', '/usr/sbin'],`  
-  `}`  
-  
-  `# Step 2: Upgrade all safe packages`  
-  `exec { 'apt_upgrade':`  
-    `command => '/usr/bin/apt-get upgrade -y',`  
-    `path    => ['/usr/bin', '/usr/sbin'],`  
-    `require => Exec['apt_update'],`  
-  `}`  
-  
-  `# Step 3: Full upgrade including kernel, initramfs, etc.`  
-  `exec { 'apt_dist_upgrade':`  
-    `command => '/usr/bin/apt-get dist-upgrade -y',`  
-    `path    => ['/usr/bin', '/usr/sbin'],`  
-    `require => Exec['apt_upgrade'],`  
-  `}`  
-  
-  `# Step 4: Explicitly force-upgrade critical packages if not already upgraded`  
-  `['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {`  
-    `exec { "force_upgrade_${pkg}":`  
-      `command => "/usr/bin/apt-get install -y --only-upgrade ${pkg}",`  
-      `path    => ['/usr/bin', '/usr/sbin'],`  
-      `require => Exec['apt_dist_upgrade'],`  
-    `}`  
-  `}`  
-  
-  `# Step 5: Optional reboot if required`  
-  `exec { 'check_reboot':`  
-    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to system update."',`  
-    `onlyif  => '/usr/bin/test -f /var/run/reboot-required',`  
-    `path    => ['/usr/bin', '/usr/sbin', '/sbin'],`  
-  `}`  
-  
-`}`  
+```puppet
+class system_update {
+
+  # Step 0: Unhold important packages if held (e.g. initramfs-tools)
+  ['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {
+    exec { "unhold_${pkg}":
+      command => "/usr/bin/apt-mark unhold ${pkg}",
+      path    => ['/usr/bin', '/usr/sbin'],
+      onlyif  => "/usr/bin/apt-mark showhold | /bin/grep -q '^${pkg}'",
+    }
+  }
+
+  # Step 1: Update APT cache
+  exec { 'apt_update':
+    command => '/usr/bin/apt-get update',
+    path    => ['/usr/bin', '/usr/sbin'],
+  }
+
+  # Step 2: Upgrade all safe packages
+  exec { 'apt_upgrade':
+    command => '/usr/bin/apt-get upgrade -y',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_update'],
+  }
+
+  # Step 3: Full upgrade including kernel, initramfs, etc.
+  exec { 'apt_dist_upgrade':
+    command => '/usr/bin/apt-get dist-upgrade -y',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_upgrade'],
+  }
+
+  # Step 4: Explicitly force-upgrade critical packages if not already upgraded
+  ['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {
+    exec { "force_upgrade_${pkg}":
+      command => "/usr/bin/apt-get install -y --only-upgrade ${pkg}",
+      path    => ['/usr/bin', '/usr/sbin'],
+      require => Exec['apt_dist_upgrade'],
+    }
+  }
+
+  # Step 5: Optional reboot if required
+  exec { 'check_reboot':
+    command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to system update."',
+    onlyif  => '/usr/bin/test -f /var/run/reboot-required',
+    path    => ['/usr/bin', '/usr/sbin', '/sbin'],
+  }
+
+}
+```
+
   
 ![image](https://github.com/user-attachments/assets/0b725a20-e0fd-42e4-b752-358514b0ffd6)
   
