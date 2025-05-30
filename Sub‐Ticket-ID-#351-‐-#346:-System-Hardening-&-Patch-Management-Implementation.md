@@ -411,7 +411,7 @@ Apply the module to the nodes
 <br>
 <br>
 
-🕵️‍♂️ ## Check that SSH has indeed been hardened by viewing the sshd_config file  
+## Check that SSH has indeed been hardened by viewing the sshd_config file  
   
 `grep -Ei 'PermitRootLogin|LoginGraceTime|MaxAuthTries' /etc/ssh/sshd_config`
   
