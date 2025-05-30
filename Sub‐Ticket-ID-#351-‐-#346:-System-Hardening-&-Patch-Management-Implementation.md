@@ -445,13 +445,17 @@ Apply the module to the nodes
 <br>
 <br>
   
+# Ticket Reference:  
+  
+https://rt.dataraster.com/Ticket/Display.html?id=351  
+  
+<br>
+
 # SSH Log Monitoring via Nagios (Puppet-Based)  
   
 https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation  
   
-Ticket Reference:  
-  
-https://rt.dataraster.com/Ticket/Display.html?id=351  
+
   
 
 
