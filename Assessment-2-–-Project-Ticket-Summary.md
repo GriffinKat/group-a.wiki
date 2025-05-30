@@ -43,4 +43,10 @@
 🔗https://github.com/GriffinKat/group-a/wiki/Sub%E2%80%90Ticket-ID-%23345:-Investigate-Possible-Security-Breach-%E2%80%93-Service-Outage-on-DB%E2%80%90A-server
 
 ---
+
+## 💾 Ticket ID #346: System Hardening & Patch Management Implementation
+
+🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23346:-System-Hardening-&-Patch-Management-Implementation
+
+---
     
