@@ -21,10 +21,13 @@ cd manifests
 sudo touch init.pp  
   
 ```
-`  
+
 
   
 ![{7F626A8A-A008-40F4-882D-BEE24CC59490}](https://github.com/user-attachments/assets/33a0dddd-e344-4035-8021-a3133405d164)  
+  
+<br>
+<br> 
   
 ## Step 2: Create files to install fail2ban and harden ssh using jail.local
   
@@ -52,8 +55,7 @@ class fail2ban {
     enable => true,
   }
 }
-```
-`  
+``` 
   
   
 ![{481D4B19-5EF4-4402-8FAB-FEF2BE658A3B}](https://github.com/user-attachments/assets/4ed7abb1-0b62-4017-b2fe-70653afbb09c)  
@@ -73,6 +75,8 @@ bantime   = 1800
 findtime  = 900
 ```
   
+<br>
+<br>
   
 ![{77AD225E-27A1-4794-A7D1-1A443B4D9EB6}](https://github.com/user-attachments/assets/7b5fabe3-7963-48b7-b068-72566591a4fd)
 <br>
@@ -81,20 +85,23 @@ findtime  = 900
   
 ## Apply the module to the nodes by adding 'fail2ban' to each node in 'Site.pp'  
   
-`/etc/puppetlabs/code/environments/production/manifests/site.pp `  
+```/etc/puppetlabs/code/environments/production/manifests/site.pp ```  
   
 <br>
   
 ![{E2D33F66-437E-4D9E-A30E-BF409CC432DE}](https://github.com/user-attachments/assets/d11e8142-e467-4798-b4c5-3908ffe2e21f)  
   
   
+<br> 
+<br> 
+  
 ## Step 3: Test the configuration on the puppet nodes  
   
 In each of the servers run the command  
   
-`sudo puppet agent --test`  OR  
+```sudo puppet agent --test```  OR  
   
-`sudo /opt/puppetlabs/bin/puppet agent --test`  
+```sudo /opt/puppetlabs/bin/puppet agent --test```   
 
 ### Database:  
   
@@ -113,9 +120,12 @@ In each of the servers run the command
 ![{08965E19-140C-4DF6-9306-E24BD75DBDFA}](https://github.com/user-attachments/assets/8e0b7be9-9a1a-4f41-b67b-44cd0086293c)  
   
   
+<br>
+<br> 
+  
 ## Step 4: Check if fail2ban is running using this command  
   
-`sudo systemctl status fail2ban`  
+```sudo systemctl status fail2ban```  
   
 ### Database:  
   
@@ -125,9 +135,11 @@ In each of the servers run the command
   
 ![{04E0936B-C3C6-4C4C-8163-CFD8C66C06BD}](https://github.com/user-attachments/assets/2f49e1b7-94b0-4b51-aa9e-7b06400def1c)
   
-### Backup:  
+### Apps:  
   
 ![{B8F473AF-AE6B-44EA-8807-264FC97201F4}](https://github.com/user-attachments/assets/8867504c-ed6f-4f8e-a9f3-301845da2085)  
+  
+### Backup:  
   
 ![{F2853357-D0AB-46F1-8B77-9AA3F62CCD73}](https://github.com/user-attachments/assets/03cb3de1-5fe5-46fd-80b2-2a4eb6015452)  
   
@@ -144,7 +156,7 @@ In each of the servers run the command
   
 Command:  
   
-`sudo fail2ban-client status sshd`  
+```sudo fail2ban-client status sshd```   
   
   
 ### Mgmt:  
@@ -172,15 +184,15 @@ Command:
   
 ## Create a puppet module on the management server in the puppetlabs directory  
   
-`sudo mkdir /etc/puppetlabs/code/modules/system_update`  
+```sudo mkdir /etc/puppetlabs/code/modules/system_update  
   
-`sudo mkdir /etc/puppetlabs/code/modules/system_update/manifests`  
+sudo mkdir /etc/puppetlabs/code/modules/system_update/manifests```
   
 ![image](https://github.com/user-attachments/assets/52c038b8-cf3f-4c08-a9f7-7effcf324439)  
   
 In the manifests directory create an init.pp file  
   
-`sudo nano /etc/puppetlabs/code/modules/system_update/manifests/init.pp`  
+```sudo nano /etc/puppetlabs/code/modules/system_update/manifests/init.pp``` 
   
 ![image](https://github.com/user-attachments/assets/45d7aa28-ecdf-4c8f-83fc-e2c4e075f059)
   
@@ -254,43 +266,70 @@ class system_update {
 <br>
 <br>
   
-Add 'system_update' to the end of each node in the /etc/puppetlabs/code/environment/production/manifests/site.pp  
+## Tell Puppet to apply the system_update class when it configures each puppet node  
+  
+Add 'system_update' to the end of each node  
+ 
+```/etc/puppetlabs/code/environment/production/manifests/site.pp``` 
   
 ![{46161FB3-F02B-4F11-BF22-6C4014EC4A47}](https://github.com/user-attachments/assets/1ba59664-7e07-4aac-a06e-29774115a06c)  
   
 Check that the module works using this command  
   
-`sudo puppet agent --test` OR
-
-sudo /opt/puppetlabs/bin/puppet agent --test    
+```sudo puppet agent --test``` 
+  
+OR  
+  
+```sudo /opt/puppetlabs/bin/puppet agent --test```  
+  
+<br>
+<br>
+   
+  
+### Database:  
   
 ![{66D15180-FBA8-4580-92BF-D85A9F91FAFC}](https://github.com/user-attachments/assets/1d0f2594-2b27-4e8e-b654-c508671c8e84)  
   
+### Backup:  
+  
 ![{95BC1485-3117-4915-BE1C-1B6DF8BA7788}](https://github.com/user-attachments/assets/e541881a-e8e1-4bb3-a517-617fdf3e8c8b)
   
+### Apps:  
+  
 ![{66C710A9-63B5-4767-98EB-9AE131125D08}](https://github.com/user-attachments/assets/44b41ffd-6bff-493a-98ad-ae290da25f51)  
+  
+### Management:  
   
 ![image](https://github.com/user-attachments/assets/909753ff-a985-4a82-b6ae-96216c4f95fa)
   
   
 Verify that the servers are all up to date with the command  
   
-`apt list --upgradable`  
+```apt list --upgradable```
+    
+### Management:  
   
 ![image](https://github.com/user-attachments/assets/a69fedce-4002-429b-9d53-58572768bb1f)
   
-
+### Apps:  
+  
 ![{1CECAFCA-CD53-4E2E-8A3F-AC66F1181850}](https://github.com/user-attachments/assets/1af471c6-5208-40ce-9d4f-259ecb559f5c)  
   
+### Database:  
+  
 ![image](https://github.com/user-attachments/assets/9d03eb7c-1311-4600-8d91-a2556a98a1a5)  
+  
+### Backup:  
   
 ![image](https://github.com/user-attachments/assets/8f9f3dc4-bc3f-4515-9fe7-1f5f73fbbd62)  
   
 
-# Harden SSH settings using Puppet  
+# 🛡️ Harden SSH Settings Using Puppet 
   
-###    • Disable root login  
-###    • Set a LoginGraceTime and maximum authentication attempts  
+Enhance system security by configuring SSH with stricter settings via Puppet  
+
+## 🔒 Disable Root Login  
+## ⏱️ Set a LoginGraceTime and maximum authentication attempts  
   
 
 Create an SSH Hardening module using Puppet  
