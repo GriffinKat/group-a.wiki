@@ -184,15 +184,16 @@ Command:
   
 ## Create a puppet module on the management server in the puppetlabs directory  
   
-```sudo mkdir /etc/puppetlabs/code/modules/system_update  
+`sudo mkdir /etc/puppetlabs/code/modules/system_update` 
   
-sudo mkdir /etc/puppetlabs/code/modules/system_update/manifests```
+`sudo mkdir /etc/puppetlabs/code/modules/system_update/manifests`
+
   
 ![image](https://github.com/user-attachments/assets/52c038b8-cf3f-4c08-a9f7-7effcf324439)  
   
 In the manifests directory create an init.pp file  
   
-```sudo nano /etc/puppetlabs/code/modules/system_update/manifests/init.pp``` 
+`sudo nano /etc/puppetlabs/code/modules/system_update/manifests/init.pp` 
   
 ![image](https://github.com/user-attachments/assets/45d7aa28-ecdf-4c8f-83fc-e2c4e075f059)
   
@@ -274,6 +275,8 @@ Add 'system_update' to the end of each node
   
 ![{46161FB3-F02B-4F11-BF22-6C4014EC4A47}](https://github.com/user-attachments/assets/1ba59664-7e07-4aac-a06e-29774115a06c)  
   
+<br>
+  
 Check that the module works using this command  
   
 ```sudo puppet agent --test``` 
@@ -281,11 +284,9 @@ Check that the module works using this command
 OR  
   
 ```sudo /opt/puppetlabs/bin/puppet agent --test```  
-  
-<br>
-<br>
    
-  
+<br>
+
 ### Database:  
   
 ![{66D15180-FBA8-4580-92BF-D85A9F91FAFC}](https://github.com/user-attachments/assets/1d0f2594-2b27-4e8e-b654-c508671c8e84)  
@@ -303,7 +304,7 @@ OR
 ![image](https://github.com/user-attachments/assets/909753ff-a985-4a82-b6ae-96216c4f95fa)
   
   
-Verify that the servers are all up to date with the command  
+### Verify that the servers are all up to date with the command  
   
 ```apt list --upgradable```
     
@@ -338,40 +339,52 @@ Create an SSH Hardening module using Puppet
   
 `sudo nano/etc/puppetlabs/code/environments/production/modules/ssh_hardening/manifests/init.pp`  
   
-`class ssh_hardening {`  
-  `file_line { 'Disable root login':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'PermitRootLogin no',`  
-    `match => '^PermitRootLogin',`  
-  `}`  
+```puppet
+class ssh_hardening {
+
+  # Disable root login
+  file_line { 'Disable root login':
+    path  => '/etc/ssh/sshd_config',
+    line  => 'PermitRootLogin no',
+    match => '^PermitRootLogin',
+  }
+
+  # Set login grace time to 30 seconds
+  file_line { 'Set LoginGraceTime':
+    path  => '/etc/ssh/sshd_config',
+    line  => 'LoginGraceTime 30',
+    match => '^LoginGraceTime',
+  }
+
+  # Set maximum authentication attempts to 3
+  file_line { 'Set MaxAuthTries':
+    path  => '/etc/ssh/sshd_config',
+    line  => 'MaxAuthTries 3',
+    match => '^MaxAuthTries',
+  }
+
+  # Ensure the SSH service is running and restarts on config changes
+  service { 'ssh':
+    ensure    => running,
+    enable    => true,
+    subscribe => File_line['Disable root login'],
+  }
+
+}
+```
   
-  `file_line { 'Set LoginGraceTime':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'LoginGraceTime 30',`  
-    `match => '^LoginGraceTime',`  
-  `}`  
-  
-  `file_line { 'Set MaxAuthTries':`  
-    `path  => '/etc/ssh/sshd_config',`  
-    `line  => 'MaxAuthTries 3',`  
-    `match => '^MaxAuthTries',`  
-  `}`  
-  
-  `service { 'ssh':`  
-    `ensure     => running,`  
-    `enable     => true,`  
-    `subscribe  => File_line['Disable root login'],`  
-  `}`  
-`}`  
+<br>
   
 ![image](https://github.com/user-attachments/assets/85c1e18c-69a1-474f-8b95-e1b05c3f0e15)
   
-Install the 'puppetlabs-stdlib' module, it lets you tweak specific lines in SSH config files using file_line without rewriting the whole file  
+## Install the 'puppetlabs-stdlib' module
+  
+🔐 It lets you tweak specific lines in SSH config files using file_line without rewriting the whole file  
    
   
 `sudo puppet module install puppetlabs-stdlib`  
   
-Add ssh_hardening to the site.pp file so it runs on the nodes  
+### Add ssh_hardening to the site.pp file so it runs on the nodes  
   
 ![image](https://github.com/user-attachments/assets/05e93464-ec55-467c-a042-de2383d00928)
   
@@ -379,26 +392,44 @@ Apply the module to the nodes
   
 `sudo /opt/puppetlabs/bin/puppet agent --test `  
   
+### Management:  
+  
 ![image](https://github.com/user-attachments/assets/466753c4-9584-4314-bcbc-dd35b554c935)
+  
+### Backup:  
   
 ![image](https://github.com/user-attachments/assets/9ff3e030-266c-44f6-98e8-ba10b81028ce)  
   
+### Database:  
+  
 ![image](https://github.com/user-attachments/assets/c74a7c86-6591-4bde-ab94-dec8f500ad39)
   
-![image](https://github.com/user-attachments/assets/04e46fb6-f5b8-4b31-b2b5-6aad6a3ed522)
+### Apps:  
   
+![image](https://github.com/user-attachments/assets/19572116-f390-4a78-8714-9064d1b84483)
+  
+<br>
+<br>
 
-Check that SSH has indeed been hardened by viewing the sshd_config file  
+🕵️‍♂️ ## Check that SSH has indeed been hardened by viewing the sshd_config file  
   
 `grep -Ei 'PermitRootLogin|LoginGraceTime|MaxAuthTries' /etc/ssh/sshd_config`
-
+  
+### Management:  
+  
 ![image](https://github.com/user-attachments/assets/e03c893d-d330-4e19-968d-79a52f167d4d)
   
+### Backup:  
+   
 ![image](https://github.com/user-attachments/assets/564c3464-5e86-4062-ab78-cea3b7edaa27)
+  
+### Database:  
   
 ![image](https://github.com/user-attachments/assets/4e462ffb-003e-4bc5-8f5c-a760b1dc215f)
   
-![image](https://github.com/user-attachments/assets/a065df99-2d96-4b81-90ed-c773e6fc0b6f)
+### Apps:  
+  
+![image](https://github.com/user-attachments/assets/dac2f093-a672-4cb3-ac19-709995017d3b)
 
 
 
@@ -406,7 +437,7 @@ Check that SSH has indeed been hardened by viewing the sshd_config file
 
  
  
-# Troubleshooting  
+# 🎯 Troubleshooting  
    
 Some files were not updating on backup and db   
   
@@ -433,76 +464,137 @@ Also this line
 
 I edited the init.pp file 
 
-```class system_update {```  
-  ```# Step 1: Update APT cache```  
-  ```exec { 'apt_update':```  
-    ```command => '/usr/bin/apt-get update',```   
-    ```path    => ['/usr/bin', '/usr/sbin'],```  
-  ```}```  
-  
-  ```# Step 2: Force upgrade of apt-utils```  
-  ```exec { 'upgrade_apt-utils':```  
-    ```command => '/usr/bin/apt-get install -y apt-utils',```  
-    ```path    => ['/usr/bin', '/usr/sbin'],```   
-    ```require => Exec['apt_update'],```  
-  ```}```  
-  
-  ```# Step 3: Force upgrade of apt```  
-  ```exec { 'upgrade_apt':```  
-    ```command => '/usr/bin/apt-get install -y apt',```  
-    ```path    => ['/usr/bin', '/usr/sbin'],```  
-    ```require => Exec['apt_update'],```  
-  ```}```  
-  
-  ```# Step 4: Force upgrade of libapt-pkg6.0```  
-  ```exec { 'upgrade_libapt-pkg6.0':```  
-    ```command => '/usr/bin/apt-get install -y libapt-pkg6.0',```  
-    ```path    => ['/usr/bin', '/usr/sbin'],```  
-    ```require => Exec['apt_update'],```  
-  ```}```  
-  
-  ```# Optional reboot if required```  
-  ```exec { 'check_reboot':```  
-    ```command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',```  
-    ```onlyif  => '/usr/bin/test -f /var/run/reboot-required',```  
-    ```path    => ['/usr/bin', '/usr/sbin', '/sbin'],```  
-  ```}```  
-```}```  
+```puppet
+class system_update {
+
+  # Step 1: Update APT cache
+  exec { 'apt_update':
+    command => '/usr/bin/apt-get update',
+    path    => ['/usr/bin', '/usr/sbin'],
+  }
+
+  # Step 2: Force upgrade of apt-utils
+  exec { 'upgrade_apt-utils':
+    command => '/usr/bin/apt-get install -y apt-utils',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_update'],
+  }
+
+  # Step 3: Force upgrade of apt
+  exec { 'upgrade_apt':
+    command => '/usr/bin/apt-get install -y apt',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_update'],
+  }
+
+  # Step 4: Force upgrade of libapt-pkg6.0
+  exec { 'upgrade_libapt-pkg6.0':
+    command => '/usr/bin/apt-get install -y libapt-pkg6.0',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_update'],
+  }
+
+  # Optional reboot if required
+  exec { 'check_reboot':
+    command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',
+    onlyif  => '/usr/bin/test -f /var/run/reboot-required',
+    path    => ['/usr/bin', '/usr/sbin', '/sbin'],
+  }
+
+}
+```
   
 ![image](https://github.com/user-attachments/assets/c957f0e6-37e5-44c5-9eff-90275d16dd64)    
   
 After this I found that there was one update that hadn't applied to the backup app so I edited the init.pp file again to force it to update these packages  
   
-`class system_update {`  
-  `# Step 1: Update APT cache`  
-  `exec { 'apt_update':`  
-    `command => '/usr/bin/apt-get update',`  
-    `path    => ['/usr/bin', '/usr/sbin'],`  
-  `}`  
+```puppet
+class system_update {
+
+  # Step 1: Update APT cache
+  exec { 'apt_update':
+    command => '/usr/bin/apt-get update',
+    path    => ['/usr/bin', '/usr/sbin'],
+  }
+
+  # Step 2: Force upgrade of core APT-related packages
+  $packages_to_upgrade = [
+    'apt',
+    'apt-utils',
+    'apt-transport-https',
+    'libapt-pkg6.0',
+  ]
+
+  $packages_to_upgrade.each |String $pkg| {
+    exec { "upgrade_${pkg}":
+      command => "/usr/bin/apt-get install -y ${pkg}",
+      path    => ['/usr/bin', '/usr/sbin'],
+      require => Exec['apt_update'],
+    }
+  }
+
+  # Optional: reboot if required
+  exec { 'check_reboot':
+    command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',
+    onlyif  => '/usr/bin/test -f /var/run/reboot-required',
+    path    => ['/usr/bin', '/usr/sbin', '/sbin'],
+  }
+
+}
+```  
   
-  `# Step 2: Force upgrade of core APT-related packages`  
-  `$packages_to_upgrade = [`  
-    `'apt',`  
-    `'apt-utils',`  
-    `'apt-transport-https',`  
-    `'libapt-pkg6.0',`  
-  `]`  
+Finally this is the code that worked  
   
-  `$packages_to_upgrade.each |String $pkg| {`  
-    `exec { "upgrade_${pkg}":`  
-      `command => "/usr/bin/apt-get install -y ${pkg}",`  
-      `path    => ['/usr/bin', '/usr/sbin'],`  
-      `require => Exec['apt_update'],`  
-    `}`  
-  `}`  
-  
-  `# Optional: reboot if required`  
-  `exec { 'check_reboot':`  
-    `command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to core package upgrade."',`  
-    `onlyif  => '/usr/bin/test -f /var/run/reboot-required',`  
-    `path    => ['/usr/bin', '/usr/sbin', '/sbin'],`  
-  `}`  
-`}`  
+```puppet
+class system_update {
+
+  # Step 0: Unhold important packages if held (e.g. initramfs-tools)
+  ['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {
+    exec { "unhold_${pkg}":
+      command => "/usr/bin/apt-mark unhold ${pkg}",
+      path    => ['/usr/bin', '/usr/sbin'],
+      onlyif  => "/usr/bin/apt-mark showhold | /bin/grep -q '^${pkg}'",
+    }
+  }
+
+  # Step 1: Update APT cache
+  exec { 'apt_update':
+    command => '/usr/bin/apt-get update',
+    path    => ['/usr/bin', '/usr/sbin'],
+  }
+
+  # Step 2: Upgrade all safe packages
+  exec { 'apt_upgrade':
+    command => '/usr/bin/apt-get upgrade -y',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_update'],
+  }
+
+  # Step 3: Full upgrade including kernel, initramfs, etc.
+  exec { 'apt_dist_upgrade':
+    command => '/usr/bin/apt-get dist-upgrade -y',
+    path    => ['/usr/bin', '/usr/sbin'],
+    require => Exec['apt_upgrade'],
+  }
+
+  # Step 4: Explicitly force-upgrade critical packages if not already upgraded
+  ['initramfs-tools', 'initramfs-tools-core', 'initramfs-tools-bin'].each |String $pkg| {
+    exec { "force_upgrade_${pkg}":
+      command => "/usr/bin/apt-get install -y --only-upgrade ${pkg}",
+      path    => ['/usr/bin', '/usr/sbin'],
+      require => Exec['apt_dist_upgrade'],
+    }
+  }
+
+  # Step 5: Optional reboot if required
+  exec { 'check_reboot':
+    command => '/sbin/shutdown -r +1 "Reboot scheduled by Puppet due to system update."',
+    onlyif  => '/usr/bin/test -f /var/run/reboot-required',
+    path    => ['/usr/bin', '/usr/sbin', '/sbin'],
+  }
+
+}
+```
   
 ![image](https://github.com/user-attachments/assets/b3c9bfc1-00ab-4d3c-b976-6267f4836d74)  
   
