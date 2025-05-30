@@ -184,9 +184,15 @@ sudo /opt/puppetlabs/bin/puppet agent --test
   
 ![{66C710A9-63B5-4767-98EB-9AE131125D08}](https://github.com/user-attachments/assets/44b41ffd-6bff-493a-98ad-ae290da25f51)  
   
+![image](https://github.com/user-attachments/assets/909753ff-a985-4a82-b6ae-96216c4f95fa)
+  
+  
 Verify that the servers are all up to date with the command  
   
 `apt list --upgradable`  
+  
+![image](https://github.com/user-attachments/assets/a69fedce-4002-429b-9d53-58572768bb1f)
+  
 
 ![{1CECAFCA-CD53-4E2E-8A3F-AC66F1181850}](https://github.com/user-attachments/assets/1af471c6-5208-40ce-9d4f-259ecb559f5c)  
   
@@ -248,6 +254,8 @@ Apply the module to the nodes
   
 `sudo /opt/puppetlabs/bin/puppet agent --test `  
   
+![image](https://github.com/user-attachments/assets/466753c4-9584-4314-bcbc-dd35b554c935)
+  
 ![image](https://github.com/user-attachments/assets/9ff3e030-266c-44f6-98e8-ba10b81028ce)  
   
 ![image](https://github.com/user-attachments/assets/c74a7c86-6591-4bde-ab94-dec8f500ad39)
@@ -259,6 +267,7 @@ Check that SSH has indeed been hardened by viewing the sshd_config file
   
 `grep -Ei 'PermitRootLogin|LoginGraceTime|MaxAuthTries' /etc/ssh/sshd_config`
 
+![image](https://github.com/user-attachments/assets/e03c893d-d330-4e19-968d-79a52f167d4d)
   
 ![image](https://github.com/user-attachments/assets/564c3464-5e86-4062-ab78-cea3b7edaa27)
   
