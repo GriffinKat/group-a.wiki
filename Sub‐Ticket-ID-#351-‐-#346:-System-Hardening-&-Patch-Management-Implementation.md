@@ -437,7 +437,7 @@ Apply the module to the nodes
 
  
  
-# 🎯 Troubleshooting  
+# 🎯 Troubleshooting Automatic Package Updates    
    
 Some files were not updating on backup and db   
   
