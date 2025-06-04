@@ -54,5 +54,5 @@
 
 ---
 ## 💾 Ticket ID #352: Data Recovery & Password Reset for Ocusers 01 & 03  
-🔗https://github.com/GriffinKat/group-a/wiki/%23352:-Data-Recovery-&-Password-Reset-for-Ocusers-01-&-03
+🔗https://github.com/GriffinKat/group-a/wiki/Ticket-ID%23352:-Data-Recovery-&-Password-Reset-for-Ocusers-01-&-03
     
