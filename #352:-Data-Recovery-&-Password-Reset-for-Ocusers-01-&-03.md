@@ -79,10 +79,11 @@ We make it separately so we don't overwrite any existing data
 ![image](https://github.com/user-attachments/assets/4335789f-e2f3-4a34-8b48-5c755dc5a1d3)
   
 ### Step 2. Isolate files by date  
+  
 We want to recover files from the 30th of June to the 4th of May  
   
-ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
-'find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt "2025-05-30" ! -newermt "2025-07-04"'  
+`ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \`
+`'find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt "2025-05-30" ! -newermt "2025-07-04"'  `
   
 That lists only files modified after May 30 and before July 4 (inclusive)  
   
@@ -107,12 +108,12 @@ group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ /var/www/o
   
 ![image](https://github.com/user-attachments/assets/ba9f76c4-f861-4145-b29a-a25dbf6b0fa1)
   
-Step 3. Restore data to users' owncloud directories or /ocuser1_data and /ocuser3_data for validation  
+### Step 3. Restore data to users' owncloud directories or /ocuser1_data and /ocuser3_data for validation  
   
-sudo rsync -av /ocuser1_data/ /var/www/owncloud/data/ocuser01/
+`sudo rsync -av /ocuser1_data/ /var/www/owncloud/data/ocuser01/`
 
   
-sudo bash -c '
+```sudo bash -c '
 ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
 "find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt '\''2025-05-30'\'' ! -newermt '\''2025-07-04'\''" \
 | sed "s|/home/group-a/storage/app/owncloud/data/ocuser01/||" > /tmp/files_relative.txt && \
@@ -120,6 +121,19 @@ rsync -avz --relative --files-from=/tmp/files_relative.txt \
 -e "ssh -i /etc/backup/.ssh/id_rsa" \
 group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser01/ \
 /ocuser1_data/'
+```  
+  
+| Line | Command                                                                                                                   | Explanation                                                                                                                                                                     |
+|------|----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1    | `sudo bash -c '`                                                                                                          | Run everything inside the quotes as root using `bash`.                                                                                                                         |
+| 2    | `ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \`                                                                    | Use SSH with the given private key to connect to the backup server.                                                                                                            |
+| 3    | `"find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt '2025-05-30' ! -newermt '2025-07-04'" \`                | On the remote server, find all files under `ocuser01` modified **after May 30, 2025**, but **before July 4, 2025**.                                                           |
+| 4    | `| sed "s|/home/group-a/storage/app/owncloud/data/ocuser01/||" > /tmp/files_relative.txt && \`                           | Strip the long path prefix to make the file paths relative, and save them into a local file `/tmp/files_relative.txt`.                                                       |
+| 5    | `rsync -avz --relative --files-from=/tmp/files_relative.txt \`                                                            | Use `rsync` to copy only those listed files, keeping their original folder structure (thanks to `--relative`).                                                               |
+| 6    | `-e "ssh -i /etc/backup/.ssh/id_rsa" \`                                                                                   | Define the SSH method for rsync (using the same private key for authentication).                                                                                              |
+| 7    | `group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser01/ \`                                                 | Set the base source directory on the remote server from where to pull the files.                                                                                              |
+| 8    | `/ocuser1_data/'`                                                                                                         | Define the destination folder on the local system where the restored data for `ocuser01` will be placed.                                                                     |
+
   
 ![image](https://github.com/user-attachments/assets/4b49993a-68ee-486a-a069-ef43052e67d0)
   
@@ -138,25 +152,38 @@ User 1's files are now restored
 
 
   
-sudo bash -c '
+```sudo bash -c '
 ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
 "find /home/group-a/storage/app/owncloud/data/ocuser03/ -newermt '\''2025-05-30'\'' ! -newermt '\''2025-07-04'\''" \
 | sed "s|/home/group-a/storage/app/owncloud/data/ocuser03/||" > /tmp/files_relative.txt && \
 rsync -avz --relative --files-from=/tmp/files_relative.txt \
 -e "ssh -i /etc/backup/.ssh/id_rsa" \
 group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ \
-/ocuser3_data/'  
+/ocuser3_data/'
+```  
   
-![image](https://github.com/user-attachments/assets/4c94209d-6d34-483a-a465-e8c4f2a96b34)
+This command grabs all the files for `ocuser03` from the backup server that were changed between May 30 and July 4. It first logs into the backup server using SSH and runs a `find` command to look through `ocuser03`'s data folder, picking out anything modified during that time. It strips out the full path so we’re just left with the file names relative to the user’s folder, and saves that list to a temporary file. Then it uses `rsync` to copy only those specific files back to the local server into `/ocuser3_data/`, keeping the same folder structure as they had under `ocuser03`. Basically, it’s a targeted restore of just the stuff that changed during that time window.
   
+| Line | Command                                                                                                                  | Explanation                                                                                                                                                                     |
+|------|---------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1    | `sudo bash -c '`                                                                                                         | Run everything inside the single quotes as a root-level shell command.                                                                                                         |
+| 2    | `ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \`                                                                   | Connect to the backup server via SSH using the specified private key.                                                                                                          |
+| 3    | `"find /home/group-a/storage/app/owncloud/data/ocuser03/ -newermt '2025-05-30' ! -newermt '2025-07-04'" \`               | On the remote server, find all files for `ocuser03` modified **after May 30, 2025**, but **before July 4, 2025**.                                                             |
+| 4    | `| sed "s|/home/group-a/storage/app/owncloud/data/ocuser03/||" > /tmp/files_relative.txt && \`                          | Strip the full path so only the relative file paths are left, and save that list to `/tmp/files_relative.txt` locally.                                                       |
+| 5    | `rsync -avz --relative --files-from=/tmp/files_relative.txt \`                                                           | Use `rsync` to copy only the files listed, preserving their folder structure relative to `ocuser03/`.                                                                         |
+| 6    | `-e "ssh -i /etc/backup/.ssh/id_rsa" \`                                                                                  | Specify SSH again for the rsync connection, using the private key.                                                                                                             |
+| 7    | `group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ \`                                                | Define the base directory on the remote (source) system.                                                                                                                       |
+| 8    | `/ocuser3_data/'`                                                                                                        | Define the local destination directory where files will be restored.                                                                                                           |
+
   
 ### Step 4. Set Proper Permissions and Ownership  
   
 ownCloud requires files to be owned by www-data (or the web server user), or else it may not access them   
   
+![image](https://github.com/user-attachments/assets/4c94209d-6d34-483a-a465-e8c4f2a96b34)
+    
 `sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser03/files/`  
 `sudo chmod -R 755 /var/www/owncloud/data/ocuser03/files/`  
-
   
 ![image](https://github.com/user-attachments/assets/efd3338f-70b0-4eb7-90b0-ebb31a8a5e98)  
   
@@ -249,9 +276,9 @@ SSH into the offsite backup server and run these commands
   
 ![image](https://github.com/user-attachments/assets/7670564a-04b2-4bca-99bc-8d18632c647a)  
   
-## ✅ Backup System Verification (as of 2025-06-04)
+## Backup System Verification (as of 2025-06-04)
 
-### 📁 Daily Backups – `/home/group-a/storage/db/db-daily/`
+### Daily Backups – `/home/group-a/storage/db/db-daily/`
 
 | Date       | File                   | Size  |
 |------------|------------------------|-------|
@@ -265,11 +292,11 @@ SSH into the offsite backup server and run these commands
 | 2025-06-01 | owncloud-2025-06-01.sql| 148K  |
 | ...        | ...                    | ...   |
 
-✅ Files present for past 7 days and today, confirming **cron-based backup is running properly**.
+Files present for past 7 days and today, confirming **cron-based backup is running properly**.
 
 ---
 
-### 📁 Weekly Archives – `/home/group-a/storage/db/db-weekly/`
+### Weekly Archives – `/home/group-a/storage/db/db-weekly/`
 
 | Date       | Archive Name                 | Size  |
 |------------|------------------------------|-------|
@@ -277,16 +304,16 @@ SSH into the offsite backup server and run these commands
 | 2025-05-25 | db-weekly-2025-05-25.tar.gz  | 526K  |
 | 2025-05-18 | db-weekly-2025-05-18.tar.gz  | 45B   |
 
-✅ Weekly `.tar.gz` archives created every Sunday.
+Weekly `.tar.gz` archives created every Sunday.
 
 ---
 
-### ⏱️ Schedule Check
+###  Schedule Check
 
 - All backup files have timestamps around `02:00 AM`  
 - Weekly backups align with `Sunday` schedule
 
-✅ **Conclusion:** Backup system is functioning as expected with no missed days.
+**Conclusion:** Backup system is functioning as expected with no missed days.
   
 ### List backup archives covering the period from 30 May to 3 July  
   
