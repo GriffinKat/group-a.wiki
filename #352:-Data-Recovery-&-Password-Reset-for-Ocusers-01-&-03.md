@@ -60,35 +60,218 @@ ocuser03's files prior to recovery
   
 On the apps server  
 
-`sudo mkdir -p /var/www/owncloud/data/ocuser01`  
+### Step 1. Create directories for User 1 & 3's data   
+We make it separately so we don't overwrite any existing data  
   
-`sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser01`  
+`sudo mkdir -p /var/www/owncloud/ocuser01_data`  
+`sudo mkdir -p /var/www/owncloud/ocuser03_data`  
   
-`sudo chmod 750 /var/www/owncloud/data/ocuser01`  
+`sudo chown -R www-data:www-data /var/www/owncloud/ocuser01_data`  
+`sudo chown -R www-data:www-data /var/www/owncloud/ocuser03_data`  
   
-This command restores User1's data to its own directory so we don't write over whats already there  
+`sudo chmod -R 750 /var/www/owncloud/ocuser01_data`  
+`sudo chmod -R 750 /var/www/owncloud/ocuser03_data`
+    
+`sudo chown -R group-a:group-a /var/www/owncloud/ocuser01_data`  
+`sudo chown -R group-a:group-a /var/www/owncloud/ocuser03_data`  
   
-`sudo rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" \`
-`group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser01/ \`
-`/var/www/owncloud/ocuser01_data/`  
   
-![image](https://github.com/user-attachments/assets/89cad5b7-c172-48eb-a571-9707b80ff67b)
+![image](https://github.com/user-attachments/assets/4335789f-e2f3-4a34-8b48-5c755dc5a1d3)
   
-`sudo rsync -avz -e "ssh -i /etc/backup/.ssh/id_rsa" \`
-`group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ \`
-`/var/www/owncloud/ocuser03_data/`    
+### Step 2. Isolate files by date  
+We want to recover files from the 30th of June to the 4th of May  
   
-![image](https://github.com/user-attachments/assets/8b7fdcb2-7f99-4ae8-bbff-8864e3a73762)
+ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
+'find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt "2025-05-30" ! -newermt "2025-07-04"'  
+  
+That lists only files modified after May 30 and before July 4 (inclusive)  
+  
+```sudo bash -c '
+ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
+"find /home/group-a/storage/app/owncloud/data/ocuser01/  -newermt \"2025-05-30\" ! -newermt \"2025-07-04\" | sed '\''s|/home/group-a/storage/app/owncloud/data/ocuser01/||'\''" \
+| rsync -avz --relative --no-implied-dirs --files-from=- -e "ssh -i /etc/backup/.ssh/id_rsa" \
+group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser01/ /var/www/owncloud/ocuser01_data/
+'  
+```
+   
+![image](https://github.com/user-attachments/assets/2222bd06-b54a-490f-8bb3-20a671a30950)
+  
+
+```sudo bash -c '
+ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
+"find /home/group-a/storage/app/owncloud/data/ocuser03/  -newermt \"2025-05-30\" ! -newermt \"2025-07-04\" | sed '\''s|/home/group-a/storage/app/owncloud/data/ocuser03/||'\''" \
+| rsync -avz --relative --no-implied-dirs --files-from=- -e "ssh -i /etc/backup/.ssh/id_rsa" \
+group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ /var/www/owncloud/ocuser03_data/
+'
+```
+  
+![image](https://github.com/user-attachments/assets/ba9f76c4-f861-4145-b29a-a25dbf6b0fa1)
+  
+Step 3. Restore data to users' owncloud directories or /ocuser1_data and /ocuser3_data for validation  
+  
+sudo rsync -av /ocuser1_data/ /var/www/owncloud/data/ocuser01/
 
   
-![image](https://github.com/user-attachments/assets/828e7cf4-7a9c-4b8f-889e-ee37423412d6)  
+sudo bash -c '
+ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
+"find /home/group-a/storage/app/owncloud/data/ocuser01/ -newermt '\''2025-05-30'\'' ! -newermt '\''2025-07-04'\''" \
+| sed "s|/home/group-a/storage/app/owncloud/data/ocuser01/||" > /tmp/files_relative.txt && \
+rsync -avz --relative --files-from=/tmp/files_relative.txt \
+-e "ssh -i /etc/backup/.ssh/id_rsa" \
+group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser01/ \
+/ocuser1_data/'
+  
+![image](https://github.com/user-attachments/assets/4b49993a-68ee-486a-a069-ef43052e67d0)
+  
+Change the ownership of /var/www/owncloud/data/ocuser01/files/  
+  
+`sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser01/files/`
+
+In order to get the web interface to upload the files, run this command  
+  
+`sudo -u www-data php /var/www/owncloud/occ files:scan ocuser01`  
+  
+User 1's files are now restored  
+  
+![image](https://github.com/user-attachments/assets/b717a9e9-77ba-4703-b42c-10fef4905d55)
   
 
 
+  
+sudo bash -c '
+ssh -i /etc/backup/.ssh/id_rsa group-a@20.40.64.18 \
+"find /home/group-a/storage/app/owncloud/data/ocuser03/ -newermt '\''2025-05-30'\'' ! -newermt '\''2025-07-04'\''" \
+| sed "s|/home/group-a/storage/app/owncloud/data/ocuser03/||" > /tmp/files_relative.txt && \
+rsync -avz --relative --files-from=/tmp/files_relative.txt \
+-e "ssh -i /etc/backup/.ssh/id_rsa" \
+group-a@20.40.64.18:/home/group-a/storage/app/owncloud/data/ocuser03/ \
+/ocuser3_data/'  
+  
+![image](https://github.com/user-attachments/assets/4c94209d-6d34-483a-a465-e8c4f2a96b34)
+  
+  
+### Step 4. Set Proper Permissions and Ownership  
+  
+ownCloud requires files to be owned by www-data (or the web server user), or else it may not access them   
+  
+`sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser03/files/`  
+`sudo chmod -R 755 /var/www/owncloud/data/ocuser03/files/`  
+
+  
+![image](https://github.com/user-attachments/assets/efd3338f-70b0-4eb7-90b0-ebb31a8a5e98)  
+  
+This command moves files from our backup directory into the ownCloud directory  
+  
+`sudo rsync -av /ocuser3_data/files/ /var/www/owncloud/data/ocuser03/files/`
+  
+![image](https://github.com/user-attachments/assets/49be8565-22c9-4d68-ac15-b6d2c53aae4f)
+  
+  
+In order to get the web interface to upload the files, run this command  
+  
+`sudo -u www-data php /var/www/owncloud/occ files:scan ocuser03`  
+  
+![image](https://github.com/user-attachments/assets/d782303e-6cf6-4dba-b9a9-691630de7068)
+  
+![image](https://github.com/user-attachments/assets/2b4a6d6f-828d-4901-9720-d3302f5a199b)
+  
+![image](https://github.com/user-attachments/assets/b2899998-5aa5-4b4e-bf2f-a4898b91f9bf)
+  
+### Step 5. Ensure permissions are preserved and data is intact  
+  
+Create a script to check file permissions for User 01
+  
+![image](https://github.com/user-attachments/assets/7346027e-c35e-4d5a-96e9-a9272433b3db)
+  
+![image](https://github.com/user-attachments/assets/d0bbe330-052f-459e-bc92-1bf5cf0871f7)
+
+Run the script to check file permissions  
+  
+![image](https://github.com/user-attachments/assets/88ca9231-f0a0-44eb-a904-9beb6831059f)
+  
+
+Create a script to check file permissions for User 03  
+  
+```#!/bin/bash
+
+OWNCLOUD_USER="ocuser03"
+OWNCLOUD_DATA_DIR="/var/www/owncloud/data/$OWNCLOUD_USER/files"
+EXPECTED_SOURCE="/ocuser3_data/files"
+
+echo "🔍 Comparing file structure..."
+
+diff <(cd "$OWNCLOUD_DATA_DIR" && find . | sort) <(cd "$EXPECTED_SOURCE" && find . | sort) > /tmp/file_diff.txt
+
+if [[ -s /tmp/file_diff.txt ]]; then
+    echo "⚠️  Differences detected between source and ownCloud data:"
+    cat /tmp/file_diff.txt
+else
+    echo "✅ File structure matches expected source."
+fi
+
+echo ""
+echo "🔍 Checking file ownership and permissions in $OWNCLOUD_DATA_DIR..."
+
+bad_perms=$(find "$OWNCLOUD_DATA_DIR" ! -user www-data -o ! -group www-data)
+
+if [[ -n "$bad_perms" ]]; then
+    echo "⚠️  These files have incorrect ownership:"
+    echo "$bad_perms"
+else
+    echo "✅ All files are owned by www-data."
+fi
+
+echo ""
+echo "✅ Verification complete."
+```
+  
+![image](https://github.com/user-attachments/assets/c2bd1aa6-b78b-40d7-ac68-0749dfbd73dc)
+  
+These files have incorrect permissions  
+  
+![image](https://github.com/user-attachments/assets/e6d78eda-148c-4413-a652-61bc34e85f04)
+  
+Remedy this by running this command  
+  
+sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser03/files
+
+![image](https://github.com/user-attachments/assets/726e2b5d-365f-4a7f-971b-05e1ae9304a5)
+
+### Step 6.  Verify Backup System  
+  
+Confirm backup system has been capturing user data as scheduled  
 
 
 
-### Tools and Systems Used
+
+Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+
+
+### Tools and Systems Used  
+  
+
+
+| **Area**                    | **Tools/Systems Used**                                                                 |
+|----------------------------|-----------------------------------------------------------------------------------------|
+| **Identity Management**     | `ownCloud`, `OCC CLI`                                                                  |
+| **Remote Access**           | `SSH` (with key-based authentication)                                                  |
+| **File Recovery**           | `rsync`, `find`, custom **Bash scripting**                                             |
+| **Automation & Scheduling** | Likely `cron`-based backup jobs *(inferred, not explicitly shown)*                     |
+| **Permissions & Validation**| `chown`, `chmod`, `diff`, validation via **custom Bash scripts**                       |
+| **Documentation & Workflow**| [GitHub Wiki](https://github.com/GriffinKat/group-a/wiki/), **Screenshots**, **RT Ticketing System** |
+
+  
+Located at 20.40.64.18 under /home/group-a/storage/app/owncloud/data/  
+  
+Automated Backup Server
 
 ### Challenges faced  
   
@@ -97,7 +280,7 @@ Accidentally copied the entire ownCloud directory into ocuser1's directory and h
 ![image](https://github.com/user-attachments/assets/601441b8-7db5-4c4a-91bb-86c405cb1b7a)
 
 
-### Lessons learned: Proof read, there were a lot of mistakes and omissions upon each read through  
+### Lessons learned: Proof read my documentation, there were a lot of mistakes and omissions upon each read through. Things that seem obvious at the time but when you go back hours later you've forgotten like what server I was working on   
   
 
 
@@ -107,4 +290,3 @@ Accidentally copied the entire ownCloud directory into ocuser1's directory and h
   
 
 
-  
