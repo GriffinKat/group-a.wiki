@@ -200,14 +200,24 @@ In order to get the web interface to upload the files, run this command
   
 ![image](https://github.com/user-attachments/assets/d782303e-6cf6-4dba-b9a9-691630de7068)
   
-![image](https://github.com/user-attachments/assets/2b4a6d6f-828d-4901-9720-d3302f5a199b)
-  
-![image](https://github.com/user-attachments/assets/b2899998-5aa5-4b4e-bf2f-a4898b91f9bf)
+![image](https://github.com/user-attachments/assets/2b4a6d6f-828d-4901-9720-d3302f5a199b)  
+  <br>
+<br>
+<br>
+<br>
+<br>
+<br> 
   
 ### Step 5. Ensure permissions are preserved and data is intact  
   
-Create a script to check file permissions for User 01
+Create a script to check file permissions for User 01  
+
+<br>
+<br>
+<br> 
   
+![image](https://github.com/user-attachments/assets/b2899998-5aa5-4b4e-bf2f-a4898b91f9bf)
+   
 ![image](https://github.com/user-attachments/assets/7346027e-c35e-4d5a-96e9-a9272433b3db)
   
 ![image](https://github.com/user-attachments/assets/d0bbe330-052f-459e-bc92-1bf5cf0871f7)
@@ -216,7 +226,6 @@ Run the script to check file permissions
   
 ![image](https://github.com/user-attachments/assets/88ca9231-f0a0-44eb-a904-9beb6831059f)
   
-
 Create a script to check file permissions for User 03  
   
 ```#!/bin/bash
