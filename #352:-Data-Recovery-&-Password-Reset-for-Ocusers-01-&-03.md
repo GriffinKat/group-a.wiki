@@ -240,11 +240,77 @@ sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser03/files
 ### Step 6.  Verify Backup System  
   
 Confirm backup system has been capturing user data as scheduled  
+  
+SSH into the offsite backup server and run these commands  
+  
+`ls -lh /home/group-a/storage/db/db-daily/`  
+  
+`ls -lh /home/group-a/storage/db/db-weekly/ `  
+  
+![image](https://github.com/user-attachments/assets/7670564a-04b2-4bca-99bc-8d18632c647a)  
+  
+## ✅ Backup System Verification (as of 2025-06-04)
 
+### 📁 Daily Backups – `/home/group-a/storage/db/db-daily/`
 
+| Date       | File                   | Size  |
+|------------|------------------------|-------|
+| 2025-06-04 | mysql-2025-06-04.sql   | 2.4M  |
+| 2025-06-04 | owncloud-2025-06-04.sql| 149K  |
+| 2025-06-03 | mysql-2025-06-03.sql   | 2.4M  |
+| 2025-06-03 | owncloud-2025-06-03.sql| 148K  |
+| 2025-06-02 | mysql-2025-06-02.sql   | 2.4M  |
+| 2025-06-02 | owncloud-2025-06-02.sql| 148K  |
+| 2025-06-01 | mysql-2025-06-01.sql   | 2.4M  |
+| 2025-06-01 | owncloud-2025-06-01.sql| 148K  |
+| ...        | ...                    | ...   |
 
+✅ Files present for past 7 days and today, confirming **cron-based backup is running properly**.
 
-Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
+---
+
+### 📁 Weekly Archives – `/home/group-a/storage/db/db-weekly/`
+
+| Date       | Archive Name                 | Size  |
+|------------|------------------------------|-------|
+| 2025-06-01 | db-weekly-2025-06-01.tar.gz  | 536K  |
+| 2025-05-25 | db-weekly-2025-05-25.tar.gz  | 526K  |
+| 2025-05-18 | db-weekly-2025-05-18.tar.gz  | 45B   |
+
+✅ Weekly `.tar.gz` archives created every Sunday.
+
+---
+
+### ⏱️ Schedule Check
+
+- All backup files have timestamps around `02:00 AM`  
+- Weekly backups align with `Sunday` schedule
+
+✅ **Conclusion:** Backup system is functioning as expected with no missed days.
+  
+### List backup archives covering the period from 30 May to 3 July  
+  
+Daily Backups (/home/group-a/storage/db/db-daily/)  
+    
+| Date       | MySQL Backup File         | OwnCloud Backup File         |
+|------------|---------------------------|-------------------------------|
+| 2025-05-30 | mysql-2025-05-30.sql      | owncloud-2025-05-30.sql      |
+| 2025-05-31 | mysql-2025-05-31.sql      | owncloud-2025-05-31.sql      |
+| 2025-06-01 | mysql-2025-06-01.sql      | owncloud-2025-06-01.sql      |
+| 2025-06-02 | mysql-2025-06-02.sql      | owncloud-2025-06-02.sql      |
+| 2025-06-03 | mysql-2025-06-03.sql      | owncloud-2025-06-03.sql      |
+| 2025-06-04 | mysql-2025-06-04.sql      | owncloud-2025-06-04.sql      |
+  
+Weekly Archives (/home/group-a/storage/db/db-weekly/)  
+    
+| Archive File                  | Week Ending   | Notes                               |
+|------------------------------|---------------|-------------------------------------|
+| db-weekly-2025-05-25.tar.gz  | 2025-05-25    | Before target range                 |
+| db-weekly-2025-06-01.tar.gz  | 2025-06-01    | Covers 26 May – 1 June              |
+| (expected)                   | 2025-06-08    | Should cover 2 – 8 June             |
+| (future expected)            | to 2025-07-03 | 15, 22, 29 June, 6 July scheduled   |
+  
+
 
 <br>
 <br>
@@ -252,6 +318,10 @@ Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
 <br>
 <br>
 <br> 
+
+Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
+
+
 
 
 
@@ -280,7 +350,8 @@ Accidentally copied the entire ownCloud directory into ocuser1's directory and h
 ![image](https://github.com/user-attachments/assets/601441b8-7db5-4c4a-91bb-86c405cb1b7a)
 
 
-### Lessons learned: Proof read my documentation, there were a lot of mistakes and omissions upon each read through. Things that seem obvious at the time but when you go back hours later you've forgotten like what server I was working on   
+### Lessons learned: 
+Proof read my documentation, there were a lot of mistakes and omissions upon each read through. Things that seem obvious at the time but when you go back hours later you've forgotten like what server I was working on   
   
 
 
