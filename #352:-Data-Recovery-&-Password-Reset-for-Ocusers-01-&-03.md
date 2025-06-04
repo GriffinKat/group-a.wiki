@@ -355,8 +355,8 @@ Weekly Archives (/home/group-a/storage/db/db-weekly/)
 | Full Data Backup      | Back up OwnCloud file storage (`/owncloud/data`) with DB           | DB-only backups won’t allow complete recovery                    |
 | Checksum Verification | Add SHA256 checksums and verify on restore                         | Detects silent corruption in .sql or .tar.gz files               |
 | Point-in-Time Recovery| Enable MySQL binary logs and archive them                          | Allows fine-grained recovery to a specific moment in time        |
-  
-Operational & Monitoring Improvements  
+
+### Operational & Monitoring Improvements  
   
 | Area               | Suggestion                                                             | Why It Matters                                                   |
 |--------------------|------------------------------------------------------------------------|------------------------------------------------------------------|
@@ -374,7 +374,12 @@ Operational & Monitoring Improvements
 
 ### Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
 
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br> 
 
 
 
