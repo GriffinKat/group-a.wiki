@@ -337,6 +337,32 @@ Weekly Archives (/home/group-a/storage/db/db-weekly/)
 | (expected)                   | 2025-06-08    | Should cover 2 – 8 June             |
 | (future expected)            | to 2025-07-03 | 15, 22, 29 June, 6 July scheduled   |
   
+### What improvements could be made  
+  
+### Security Improvements  
+  
+| Area              | Suggestion                                                | Why It Matters                                                   |
+|-------------------|-----------------------------------------------------------|------------------------------------------------------------------|
+| Password Exposure | Remove hardcoded MySQL password from script              | Prevent secrets leakage; use `.my.cnf` with restricted perms     |
+| Key Handling      | Store SSH private key securely and rotate periodically    | Reduces risk of long-term key compromise                         |
+| User Permissions  | Run backup as non-root Unix user                          | Follows the principle of least privilege                         |
+| Encrypt Backups   | Add GPG or OpenSSL encryption before transfer             | Protects backups at rest and in transit                          |
+  
+### Backup Scope Improvements  
+  
+| Area                  | Suggestion                                                         | Why It Matters                                                   |
+|-----------------------|--------------------------------------------------------------------|------------------------------------------------------------------|
+| Full Data Backup      | Back up OwnCloud file storage (`/owncloud/data`) with DB           | DB-only backups won’t allow complete recovery                    |
+| Checksum Verification | Add SHA256 checksums and verify on restore                         | Detects silent corruption in .sql or .tar.gz files               |
+| Point-in-Time Recovery| Enable MySQL binary logs and archive them                          | Allows fine-grained recovery to a specific moment in time        |
+  
+Operational & Monitoring Improvements  
+  
+| Area               | Suggestion                                                             | Why It Matters                                                   |
+|--------------------|------------------------------------------------------------------------|------------------------------------------------------------------|
+| Logging            | Use structured logs with BEGIN/END and STATUS                         | Simplifies troubleshooting and automation                                     |
+| Dry Run Mode       | Implement `--dry-run` in your script                                  | Safely test backups without changing data                       |
+| Recovery Drills    | Run regular restore tests to staging or test containers               | Validates real-world recoverability                             |
 
 
 <br>
@@ -346,7 +372,7 @@ Weekly Archives (/home/group-a/storage/db/db-weekly/)
 <br>
 <br> 
 
-Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
+### Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
 
 
 
@@ -366,10 +392,10 @@ Ticket Reference: https://rt.dataraster.com/Ticket/Display.html?id=352
 | **Documentation & Workflow**| [GitHub Wiki](https://github.com/GriffinKat/group-a/wiki/), **Screenshots**, **RT Ticketing System** |
 
   
-Located at 20.40.64.18 under /home/group-a/storage/app/owncloud/data/  
+### Located at 20.40.64.18 under /home/group-a/storage/app/owncloud/data/  
   
-Automated Backup Server
-
+<br> 
+  
 ### Challenges faced  
   
 Accidentally copied the entire ownCloud directory into ocuser1's directory and had to delete it  
